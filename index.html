@@ -9,7 +9,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#121314;--panel:#1c1e1f;--fg:#e3e5e7;--mut:#9ca3a8;--line:#2e3133;--grid:#2a2d2f;--bar:#5f666b;--bad:#ff7a66;--ok:#4fd1a5;--hi:#ff7a8a;--warn:#e8b931;--accent:#e3e5e7;--on-accent:#121314;
 --pg:#0f3d33;--pgf:#8de9c6;--pm:#4a3a0a;--pmf:#f2d27a;--pb:#4f1a14;--pbf:#ffb3a8;--chip:#272a2c;--shadow:0 0 0 1px var(--line)}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.sc{max-width:1120px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 40px;display:flex;flex-direction:column;gap:16px}
+.sc{max-width:1120px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 120px;display:flex;flex-direction:column;gap:16px}
 header{display:flex;flex-direction:column;gap:4px}h1{font-size:22px;font-weight:650;margin:0;display:flex;align-items:center;gap:10px}h2{font-size:15px;font-weight:650;margin:0}
 .note{color:var(--mut);font-size:12px;margin:2px 0 0}.lede{margin:2px 0 0;max-width:72ch;color:var(--fg)}
 .tabs{display:flex;gap:4px;padding:4px;background:var(--grid);border-radius:12px;width:max-content;max-width:100%;overflow:auto}
@@ -68,8 +68,7 @@ td.ac{text-align:right;white-space:nowrap}
 </style>
 </head><body>
 <div class="sc">
-<header><h1><img src="icon.svg" alt="" width="26" height="26">SEO Score</h1><p class="lede" id="take"></p>
-<p class="note">Our own checklist for wedoart-il.com (critical x3, major x2, minor x1), replacing the Avada audit. Keyword checks use the title and handle to pick each page's main keyword.</p></header>
+<header><h1><img src="icon.svg" alt="" width="26" height="26">SEO Score</h1><p class="lede" id="take"></p></header>
 <div class="card" id="attn"><div class="top"><div><h2>Needs attention <span class="note" id="attnn"></span></h2><p class="note">Everything below 100: products, collections and articles together, weakest first. Click a line to see why.</p></div><div class="bar"><button class="fb" id="exlow">Export to-fix list</button><button class="fb" id="exall">Export everything</button><button class="fb" id="excopy">Copy list</button></div></div>
 <p class="fresh" id="fresh" hidden></p><p class="note" id="pfull">Products show the 40 weakest from the saved scan. Run "Rescan products" once for barcodes, links and full details.</p><div id="attnlist"></div><button class="fb" id="attnmore" hidden></button></div>
 <div class="card" id="chg" hidden><h2>Since the previous scan</h2><div id="chgbody"></div></div>
@@ -80,25 +79,25 @@ td.ac{text-align:right;white-space:nowrap}
 <div class="card"><h2>Most common failures</h2><p class="note">Products failing each check.</p><div class="bars" id="checks"></div></div>
 <div class="card"><h2>Average by brand</h2><p class="note">Brands with 25+ products that average below 100, lowest first.</p><div class="bars" id="brands"></div></div></div>
 <div class="card" style="margin-top:12px"><h2>Products</h2><p class="note">Weakest first. Click a heading to sort, or a line to see why it failed.</p>
-<div class="tools"><input type="search" id="qp" placeholder="Search by name, barcode or check" aria-label="Search products"><button class="fb on" data-g="p" data-f="lt100">Below 100</button><button class="fb" data-g="p" data-f="lt90">Below 90</button><button class="fb" data-g="p" data-f="all">All</button></div>
+<div class="tools"><input type="search" id="qp" placeholder="Search by name, barcode or check" aria-label="Search products"><button class="fb on" data-g="p" data-f="attn">Needs attention</button><button class="fb" data-g="p" data-f="done">Marked done</button><button class="fb" data-g="p" data-f="all">All</button></div>
 <div class="tw"><table id="tp"><thead><tr><th data-k="handle" tabindex="0">Product</th><th data-k="score" tabindex="0">Score</th><th class="hn" data-k="failed_checks" tabindex="0">Fails</th><th class="hn" data-k="top_fixes" tabindex="0">Fix first</th><th class="nos"></th></tr></thead><tbody></tbody></table></div></div>
 <div class="card" style="margin-top:12px"><h2>Extra checks</h2><p class="note">Not part of the score.</p><div id="xp"></div></div></section>
 <section id="secc" class="pane"><div class="top"><div><h2>Collections</h2><p class="note">Collection pages with their after-content and FAQs.</p></div><div class="bar" id="barc"></div></div>
 <div class="kpis" style="margin-top:12px"><div class="kpi"><div class="l">Collections scored</div><div class="v" id="c1"></div></div><div class="kpi"><div class="l">Average score</div><div class="v" id="c2"></div></div><div class="kpi g"><div class="l">Scoring 90 or more</div><div class="v" id="c3"></div></div></div>
 <div class="grid" style="margin-top:12px"><div class="card"><h2>Score bands</h2><p class="note">Collections per band.</p><div class="bars" id="cb"></div></div>
 <div class="card"><h2>Most common failures</h2><p class="note">Collections failing each check.</p><div class="bars" id="cf"></div></div></div>
-<div class="card" style="margin-top:12px"><h2>All collections</h2><p class="note">Weakest first. Click a heading to sort, or a line to see why it failed.</p>
-<div class="tools"><input type="search" id="qc" placeholder="Search collections" aria-label="Search collections"><button class="fb on" data-g="c" data-f="all">All</button><button class="fb" data-g="c" data-f="lt100">Below 100</button><button class="fb" data-g="c" data-f="lt90">Below 90</button><button class="fb" data-g="c" data-f="ge90">90 and above</button><button class="fb" data-g="c" data-f="100">100</button></div>
+<div class="card" style="margin-top:12px"><h2>Collections</h2><p class="note">Weakest first. Click a heading to sort, or a line to see why it failed.</p>
+<div class="tools"><input type="search" id="qc" placeholder="Search collections" aria-label="Search collections"><button class="fb on" data-g="c" data-f="attn">Needs attention</button><button class="fb" data-g="c" data-f="done">Marked done</button><button class="fb" data-g="c" data-f="all">All</button></div>
 <div class="tw"><table id="tc"><thead><tr><th data-k="handle" tabindex="0">Collection</th><th data-k="score" tabindex="0">Score</th><th class="hn" data-k="critical fails" tabindex="0">Critical fails</th><th class="hn" data-k="major fails" tabindex="0">Major fails</th><th class="hn" data-k="minor fails" tabindex="0">Minor fails</th><th class="nos"></th></tr></thead><tbody></tbody></table></div></div>
 <div class="card" style="margin-top:12px"><h2>Extra checks</h2><p class="note">Not part of the score.</p><div id="xc"></div></div></section>
 <section id="secb" style="display:none" class="pane"><div class="top"><div><h2>Blogs</h2><p class="note" id="bnote">Articles in the Tips &amp; Knowledge blog.</p></div><div class="bar" id="barb"></div></div>
 <div class="kpis" style="margin-top:12px"><div class="kpi"><div class="l">Articles scored</div><div class="v" id="b1"></div><div class="s" id="b1s"></div></div><div class="kpi"><div class="l">Average score</div><div class="v" id="b2"></div></div><div class="kpi g"><div class="l">Scoring 90 or more</div><div class="v" id="b3"></div></div><div class="kpi w"><div class="l">Below 80</div><div class="v" id="b4"></div></div></div>
 <div class="grid" style="margin-top:12px"><div class="card"><h2>Score bands</h2><p class="note">Articles per band.</p><div class="bars" id="bb"></div></div>
 <div class="card"><h2>Most common failures</h2><p class="note">Articles failing each check.</p><div class="bars" id="bf"></div></div></div>
-<div class="card" style="margin-top:12px"><h2>All articles</h2><p class="note">Weakest first. Click a heading to sort, or a line to see why it failed.</p>
-<div class="tools"><input type="search" id="qb" placeholder="Search articles" aria-label="Search articles"><button class="fb on" data-g="b" data-f="all">All</button><button class="fb" data-g="b" data-f="lt100">Below 100</button><button class="fb" data-g="b" data-f="lt90">Below 90</button><button class="fb" data-g="b" data-f="ge90">90 and above</button><button class="fb" data-g="b" data-f="hid">Hidden</button></div>
+<div class="card" style="margin-top:12px"><h2>Articles</h2><p class="note">Weakest first. Click a heading to sort, or a line to see why it failed.</p>
+<div class="tools"><input type="search" id="qb" placeholder="Search articles" aria-label="Search articles"><button class="fb on" data-g="b" data-f="attn">Needs attention</button><button class="fb" data-g="b" data-f="done">Marked done</button><button class="fb" data-g="b" data-f="all">All</button><button class="fb" data-g="b" data-f="hid">Hidden</button></div>
 <div class="tw"><table id="tb"><thead><tr><th data-k="handle" tabindex="0">Article</th><th data-k="status" tabindex="0">Status</th><th data-k="score" tabindex="0">Score</th><th class="hn" data-k="words" tabindex="0">Words</th><th class="hn" data-k="top_fixes" tabindex="0">Fix first</th><th class="nos"></th></tr></thead><tbody></tbody></table></div></div></section>
-<details class="how"><summary>How scores work</summary><p>Every check has a weight: critical 3, major 2, minor 1. The score is the share of weight that passes. Products and collections follow the product and collection checklists. Blog articles are checked for:</p>
+<details class="how"><summary>How scores work</summary><p>Our own checklist for wedoart-il.com, replacing the Avada audit. Keyword checks use the title and handle to pick each page's main keyword.</p><p>Every check has a weight: critical 3, major 2, minor 1. The score is the share of weight that passes. Products and collections follow the product and collection checklists. Blog articles are checked for:</p>
 <ul><li>Critical: 600+ words, keyword in title, first sentence and an H2/H3, density 1-1.5%, meta description 150-160 characters, English handle (2-5 words, 43 characters max), featured image with alt text, internal links to active products, no medical-sounding wording, no negative or uncertain sentences, no prices.</li><li>Major: 2+ product links, a neutral external link, 3+ headings, meta title 60 characters max with the keyword early, keyword in meta description, no stop words in the handle, at least one tag.</li><li>Minor: sentences under 20 words, meta title different from meta description, alt text 125 characters max.</li></ul></details>
 </div>
 <script>
@@ -116,7 +115,7 @@ const SEO={one:{},hooks:[],sent:[],A,LOC};window.SEO=SEO;window.__A=A;
 async function gqlA(query,variables){const r=await fetch('shopify:admin/api/2025-10/graphql.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables})});
  if(!r.ok)throw new Error('Admin API returned '+r.status);const j=await r.json();if(j.errors)throw new Error(j.errors.map(e=>e.message).join('; '));return j.data}
 SEO.gql=gqlA;
-const S={p:{k:'score',asc:true,q:'',f:'lt100',lim:100},c:{k:'score',asc:true,q:'',f:'all',lim:500},b:{k:'score',asc:true,q:'',f:'all',lim:500}};
+const S={p:{k:'score',asc:true,q:'',f:'attn',lim:100},c:{k:'score',asc:true,q:'',f:'attn',lim:500},b:{k:'score',asc:true,q:'',f:'attn',lim:500}};
 const ASC=['handle','score','critical fails','major fails','minor fails','top_fixes','status','words','failed_checks'];
 /* snapshot or older saved scans, converted to the item shape */
 const sp=(s,w)=>String(s||'').split('; ').filter(Boolean).map(n=>[n,w,'']);
@@ -163,15 +162,20 @@ async function loadDone(){try{const d=await gqlA('{currentAppInstallation{id met
   draw()}catch(e){}}
 function setDone(it,on){if(on)DONE[dkey(it)]=dsig(it);else delete DONE[dkey(it)];try{localStorage.setItem('seo_done',JSON.stringify(DONE))}catch(e){}draw();pushDone().then(()=>draw())}
 function acts(it){const f=document.createElement('span');f.className='acts';const a1=admOf(it);
- if(a1){const a=document.createElement('a');a.href=a1;a.target='_top';a.textContent='Edit';a.className='lk';a.title='Open in the Shopify admin';f.appendChild(a)}
- const v=document.createElement('a');v.href=urlOf(it);v.target='_blank';v.rel='noopener';v.textContent='View';v.className='lk';v.title='Open on the store';f.appendChild(v);
- const b=document.createElement('button');b.type='button';b.className='lk';b.textContent='Rescan';b.title='Score this one again from the store';b.onclick=e=>{e.stopPropagation();rescanOne(it,b)};f.appendChild(b);
- if(it.score<100){const dn=document.createElement('button');dn.type='button';dn.className='lk';const was=isDone(it);dn.textContent=was?'Undo done':'Mark done';dn.title=was?'Put this back in the Needs attention list':'Accept this score as it is and take it off the Needs attention list. It comes back if its failing checks change.';dn.onclick=e=>{e.stopPropagation();setDone(it,!was);note((it.title||it.handle)+(was?': back in the Needs attention list.':': marked done.'))};f.appendChild(dn)}
- if(it.score<100){const x=document.createElement('button');x.type='button';x.className='lk fx1';x.textContent='Fix';x.title=canFix(it)?'Apply the automatic fix for this item, then rescan it':'No automatic fix for these checks';
+ const mn=document.createElement('details');mn.className='mn';const sm0=document.createElement('summary');sm0.className='lk';sm0.textContent='⋯';sm0.title='More actions';sm0.setAttribute('aria-label','More actions');const pn=document.createElement('div');pn.className='mnp';mn.append(sm0,pn);
+ mn.addEventListener('click',e=>e.stopPropagation());const shut=()=>{mn.open=false};
+ const mk=(tag,txt,tip)=>{const e=document.createElement(tag);if(tag==='button')e.type='button';e.className='lk';e.textContent=txt;e.title=tip;return e};
+ let ed=null;if(a1){ed=mk('a','Edit','Open in the Shopify admin');ed.href=a1;ed.target='_top'}
+ const v=mk('a','View','Open on the store');v.href=urlOf(it);v.target='_blank';v.rel='noopener';
+ const b=mk('button','Rescan','Score this one again from the store');b.onclick=e=>{e.stopPropagation();shut();note('Scanning '+(it.title||it.handle)+'…');rescanOne(it,b)};
+ let dn=null;if(it.score<100){const was=isDone(it);dn=mk('button',was?'Undo done':'Mark done',was?'Put this back in the Needs attention list':'Accept this score as it is and take it off the Needs attention list. It comes back if its failing checks change.');dn.onclick=e=>{e.stopPropagation();shut();setDone(it,!was);note((it.title||it.handle)+(was?': back in the Needs attention list.':': marked done.'))}}
+ if(it.score<100){const x=document.createElement('button');x.type='button';x.className='lk fx1 pri';x.textContent='Fix';x.title=canFix(it)?'Apply the automatic fix for this item, then rescan it':'No automatic fix for these checks';
   x.onclick=e=>{e.stopPropagation();if(!canFix(it)){note('No automatic fix for: '+it.fails.map(f=>f[0]).join(', ')+'. Use Edit, or ask Claude to rewrite it.');return}
    if(x.dataset.armed!=='1'){x.dataset.armed='1';x.textContent='Confirm fix';x.classList.add('arm');setTimeout(()=>{if(x.dataset.armed==='1'){x.dataset.armed='';x.classList.remove('arm');x.textContent='Fix'}},6000);return}
-   x.dataset.armed='';x.classList.remove('arm');runFix(it,x)};f.appendChild(x)}
- return f}
+   x.dataset.armed='';x.classList.remove('arm');runFix(it,x)};f.appendChild(x);if(ed)pn.appendChild(ed)}
+ else if(ed){ed.classList.add('pri');f.appendChild(ed)}
+ [v,b,dn].forEach(e=>{if(e)pn.appendChild(e)});[ed,v].forEach(e=>{if(e)e.addEventListener('click',shut)});
+ f.appendChild(mn);return f}
 /* Fix: only the changes that need no writing. Each text change is re-scored first and held back if it would break another check. */
 const FIXABLE=['Every video has alt text','Every image has alt text','Alt texts unique and 125 chars max','Internal links point to active products','Keyword density 1-1.5%','Sentences under 20 words'];
 function canFix(it){return it.t==='p'&&!!it.id&&it.fails.some(f=>FIXABLE.includes(f[0])&&(f[0]!=='Keyword density 1-1.5%'||it.dens>1.5))}
@@ -213,14 +217,14 @@ const COLS={p:['handle','score','failed_checks','top_fixes','acts'],c:['handle',
 const open={};
 function table(id,key){const st=S[key],cols=COLS[key],tb=$(id).querySelector('tbody');tb.textContent='';const s=st.q.trim().toLowerCase(),f=st.f||'all';
  const data=A[key].filter(r=>(!s||[r.title,r.handle,r.barcode,r.vendor,r.kw].some(v=>String(v||'').toLowerCase().includes(s))||r.fails.some(x=>x[0].toLowerCase().includes(s)))
-  &&(f==='all'||(f==='lt100'&&r.score<100)||(f==='lt90'&&r.score<90)||(f==='ge90'&&r.score>=90)||(f==='100'&&r.score>=100)||(f==='hid'&&r.status==='Hidden')));
+  &&(f==='all'||(f==='attn'&&r.score<100&&!isDone(r))||(f==='done'&&isDone(r))||(f==='lt100'&&r.score<100)||(f==='lt90'&&r.score<90)||(f==='ge90'&&r.score>=90)||(f==='100'&&r.score>=100)||(f==='hid'&&r.status==='Hidden')));
  $(id).querySelectorAll('th').forEach(th=>{const on=th.dataset.k===st.k;th.classList.toggle('sorted',on);th.classList.toggle('desc',on&&!st.asc);if(th.dataset.k)th.setAttribute('aria-sort',on?(st.asc?'ascending':'descending'):'none')});
  data.sort((a,b)=>{const x=sortVal(a,st.k),y=sortVal(b,st.k);const c=typeof x==='number'?x-y:String(x).localeCompare(String(y));return (st.asc?c:-c)||String(a.handle).localeCompare(String(b.handle))});
  const msg=t=>{const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=cols.length;td.className='empty';td.textContent=t;tr.appendChild(td);tb.appendChild(tr);return td};
- if(!data.length){msg(f==='lt100'&&!s?'Nothing is below 100.':f==='lt90'&&!s?'Nothing is below 90.':'No matches.');return}
+ if(!data.length){const w={p:'product',c:'collection',b:'article'}[key];msg(f==='attn'&&!s?'Nothing needs attention. Every '+w+' is at 100 or marked done.':f==='done'&&!s?'No '+w+' is marked done.':f==='lt100'&&!s?'Nothing is below 100.':f==='lt90'&&!s?'Nothing is below 90.':'No matches.');return}
  data.slice(0,st.lim).forEach(r=>{const tr=document.createElement('tr');tr.className='row';const ok=key+':'+r.handle;
   cols.forEach(c=>{const td=document.createElement('td');
-  if(c==='score'){const v=r.score;const p=document.createElement('span');p.className='pill '+(v>=90?'pg':v>=70?'pm':'pb');p.textContent=v;td.appendChild(p)}
+  if(c==='score'){const v=r.score;const p=document.createElement('span');p.className='pill '+(v>=90?'pg':v>=70?'pm':'pb');p.textContent=v;td.appendChild(p);if(isDone(r)){const dn=document.createElement('span');dn.className='st hd dnb';dn.textContent='Done';dn.title='Marked done: accepted as it is';td.appendChild(dn)}}
   else if(c==='handle'){td.className='h';td.textContent=r.title||r.handle;const sm2=document.createElement('small');sm2.textContent=(r.barcode?r.barcode+' · ':'')+(r.title?r.handle:'')+(r.vid?' · ▶ video':'');if(sm2.textContent)td.appendChild(sm2)}
   else if(c==='status'){const p=document.createElement('span');p.className='st '+(r.status==='Visible'?'v':'hd');p.textContent=r.status||'';td.appendChild(p)}
   else if(c==='top_fixes'){td.className='hn';td.appendChild(chipsOf(r.fails.map(x=>x[0]),key==='p'?2:3))}
@@ -257,7 +261,7 @@ function draw(){sync();const P=aggP();
  const cnt={};[...A.p,...A.c,...A.b].forEach(r=>{if(r.score<100&&!isDone(r))r.fails.forEach(f=>cnt[f[0]]=(cnt[f[0]]||0)+1)});const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>k+' ('+v+')');
  $('take').textContent=(lowP+lowC+lowB===0?(nd?'Nothing needs attention. '+plural(nd,'item')+' marked done.':'Everything scored is at 100.'):plural(lowP,'product')+', '+plural(lowC,'collection')+' and '+plural(lowB,'article')+(lowP+lowC+lowB===1?' is':' are')+' below 100.'+(top.length?' Most common: '+top.join(', ')+'.':''))
   +' Averages: products '+f1(P.avg)+', collections '+f1(ca)+', blogs '+f1(ba)+'.';
- $('ctp').textContent=f0(P.n||2700);$('ctc').textContent=f0(A.c.length);$('ctb').textContent=f0(A.b.length);
+ SEO.tot={p:P.n||A.p.length,c:A.c.length,b:A.b.length};[['p',lowP],['c',lowC],['b',lowB]].forEach(([t,n])=>{const e=$('ct'+t);e.textContent=f0(n);e.classList.toggle('bad',n>0);$('tab'+t).title=n?plural(n,'item')+' need'+(n===1?'s':'')+' attention, of '+f0(SEO.tot[t])+' scanned':'Nothing needs attention, '+f0(SEO.tot[t])+' scanned'});$('take').classList.toggle('ok',lowP+lowC+lowB===0);
  bars('bands',P.bands,'band','products',null,r=>['Below 50','50-59','60-69'].includes(r.band)?'hi':r.band==='90-99'||r.band==='100'?'ok':'');
  bars('checks',P.checks,'check','products_failing',null,null,null,'No product fails any check.');
  const br=P.brands.filter(r=>num(r.products)>=25),lowBr=br.filter(r=>num(r.avg_score)<99.95).sort((a,b)=>num(a.avg_score)-num(b.avg_score));
@@ -892,7 +896,7 @@ b.onclick=async()=>{b.disabled=true;let ok=0,bad=0,log=[];const R=(window.__rows
 /* v4: one button that scans products, collections and blogs, then writes a short report */
 (function(){const hd=document.querySelector('header');if(!hd)return;const g=id=>document.getElementById(id);
  const bar=document.createElement('div');bar.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 4px';
- bar.innerHTML='<button class="fb pri" id="scanall" type="button">Scan all and report</button><span class="note" id="scanallst">Scans products, collections and blogs, then shows one report.</span>';hd.appendChild(bar);
+ bar.innerHTML='<button class="fb pri" id="scanall" type="button">Scan all and report</button><span class="note" id="scanallst"></span><span class="note" id="lastscan"></span>';hd.appendChild(bar);
  const rep=document.createElement('div');rep.className='card';rep.id='rep';rep.hidden=true;rep.style.marginBottom='12px';hd.after(rep);
  const wait=id=>new Promise(res=>{const el=g(id);let n=0;const t=setInterval(()=>{const s=el?el.textContent:'Done';n++;if(/^Done|failed/i.test(s)||n>3600){clearInterval(t);res(n>3600?'failed: timed out':s)}},500)});
  function report(){const A=SEO.A,done=SEO.isDone,L=[];
@@ -909,5 +913,52 @@ b.onclick=async()=>{b.disabled=true;let ok=0,bad=0,log=[];const R=(window.__rows
   rep.hidden=false;rep.innerHTML='<div class="top"><h2>Report</h2><div class="bar"><button class="fb" id="repcopy" type="button">Copy report</button><button class="fb" id="repclose" type="button">Close</button></div></div><pre style="white-space:pre-wrap;font:inherit;font-size:13px;margin:8px 0 0"></pre>';
   rep.querySelector('pre').textContent=text;g('repclose').onclick=()=>{rep.hidden=true};g('repcopy').onclick=async()=>{try{await navigator.clipboard.writeText(text);SEO.note('Report copied.')}catch(e){SEO.note('Copy did not work. Select the text and copy it.')}};
   st.textContent=bad.length?'Finished with problems.':'Done.';b.disabled=false;window.scrollTo(0,0)}})();
+/* v5: one scan button, one status line, one list per tab, tiles that show work */
+(function(){const g=id=>document.getElementById(id);
+ const css=document.createElement('style');css.textContent='.lede.ok{background:var(--pg);color:var(--pgf);padding:6px 12px;border-radius:10px;width:max-content;max-width:100%;font-weight:550}.lede.ok:before{content:"\\2713\\00a0"}'
+ +'.tabs button .ct.bad{background:var(--pb);color:var(--pbf)}.tabs button.on .ct.bad{background:var(--pb)}'
+ +'#attn{display:none}.kpis.old{display:none}.dnb{margin-left:6px}'
+ +'.lk.pri:not(.arm){background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.lk.pri:not(.arm):hover{opacity:.88}'
+ +'.mn{position:relative;display:inline-block}.mn>summary{list-style:none;cursor:pointer;font-weight:700;letter-spacing:1px}.mn>summary::-webkit-details-marker{display:none}'
+ +'.mnp{position:absolute;right:0;top:calc(100% + 4px);z-index:8;display:flex;flex-direction:column;gap:2px;min-width:9rem;padding:6px;background:var(--panel);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18),0 0 0 1px var(--line)}'
+ +'.mnp .lk{border:0;text-align:left;padding:6px 10px;font-size:13px;font-weight:400;background:transparent;color:var(--fg)}.mnp .lk:hover{background:var(--grid)}'
+ +'.tools .exb{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.card.allok{padding:10px 16px}.card.allok>*:not(.xsum){display:none}.xsum{margin:0}'
+ +'.scn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}#replink{margin-left:2px}';document.head.appendChild(css);
+ document.addEventListener('click',e=>{document.querySelectorAll('details.mn[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+ /* the warnings of the old Needs attention card stay visible; its list is now the table */
+ const hd=document.querySelector('header'),rep=g('rep');['fresh','pfull'].forEach(id=>{const e=g(id);if(e&&hd)(rep||hd).after(e)});
+ /* the scan button of each tab moves into the closed section; the top button scans everything */
+ [['p','rescan'],['c','rescanc'],['b','rescanb']].forEach(([t,id])=>{const sec=g('sec'+t),btn=g(id),tin=sec&&sec.querySelector('details.tools>.tin');if(!btn||!tin)return;
+  const solo=sec.querySelector(':scope>.fixes.solo');if(solo){tin.prepend(solo)}else{const bar=btn.closest('.bar');if(bar){const w=document.createElement('div');w.className='scn';w.appendChild(bar);tin.prepend(w)}}
+  const sm=sec.querySelector('details.tools>summary');if(sm&&!/Rescan/.test(sm.textContent)){const small=sm.querySelector('small');if(small)small.textContent='Rescan '+({p:'products',c:'collections',b:'blogs'})[t]+' only, '+small.textContent.charAt(0).toLowerCase()+small.textContent.slice(1)}});
+ /* tiles */
+ const tile=(cls,l,v,s2)=>'<div class="kpi '+cls+'"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+esc(s2)+'</div></div>';
+ function tiles(){['p','c','b'].forEach(t=>{const sec=g('sec'+t);if(!sec)return;const old=sec.querySelector('.kpis:not(.v5)');if(!old)return;old.classList.add('old');
+   let k=sec.querySelector('.kpis.v5');if(!k){k=document.createElement('div');k.className='kpis v5';k.style.marginTop='12px';old.before(k)}
+   const R=A[t],low=R.filter(r=>r.score<100&&!isDone(r)).length,dn=R.filter(isDone).length,d=A.diff&&A.diff[t],tot=(SEO.tot&&SEO.tot[t])||R.length;
+   const n=d?d.up.length+d.down.length+d.added.length+d.removed.length:null;
+   const hid=t==='b'?R.filter(r=>r.status==='Hidden').length:0;
+   k.innerHTML=tile(low?'r':'g','Need attention',f0(low),'of '+f0(tot)+' scanned'+(hid?', '+f0(hid)+' hidden':''))
+    +tile('','Marked done',f0(dn),dn?'saved in '+doneWhere:'accepted as they are')
+    +tile(d&&d.down.length?'r':n?'w':'','Changed since last scan',n==null?'-':f0(n),n==null?'needs two full scans':n?[d.down.length?d.down.length+' dropped':'',d.up.length?d.up.length+' improved':'',d.added.length?d.added.length+' new':'',d.removed.length?d.removed.length+' no longer listed':''].filter(Boolean).join(', '):'no change')})}
+ /* Languages and tags: one line when all is complete; the table comes first */
+ function extrasLine(){[['p','xp','tp'],['c','xc','tc']].forEach(([t,x,tb])=>{const xe=g(x),card=xe&&xe.closest('.card'),tc=g(tb)&&g(tb).closest('.card');if(!card)return;
+   if(tc&&tc.nextElementSibling!==card)tc.after(card);
+   const ok=xe.querySelectorAll('.xr.ok').length,no=xe.querySelectorAll('.xr.no').length;let sm=card.querySelector(':scope>.xsum');
+   if(ok&&!no){if(!sm){sm=document.createElement('p');sm.className='xr ok xsum';card.appendChild(sm)}sm.textContent='Languages and tags: all complete.';card.classList.add('allok')}else{card.classList.remove('allok');if(sm)sm.remove()}})}
+ /* export buttons sit with the table of the open tab */
+ const exb=document.createElement('div');exb.className='exb';['exlow','exall','excopy'].forEach(id=>{const b=g(id);if(b)exb.appendChild(b)});
+ function place(){const tl=g('sec'+TAB)&&g('sec'+TAB).querySelector('.card>.tools');if(tl&&exb.parentNode!==tl)tl.appendChild(exb)}
+ ['p','c','b'].forEach(t=>g('tab'+t).addEventListener('click',place));
+ /* Since the previous scan: hidden when nothing changed (the tile says so) */
+ const ch0=changes;changes=function(){ch0();const d=A.diff&&A.diff[TAB];if(d&&!(d.up.length+d.down.length+d.added.length+d.removed.length))g('chg').hidden=true};
+ function last(){const e=g('lastscan');if(!e)return;const st=A.stamp||{},v=[['p','products'],['c','collections'],['b','blogs']].filter(x=>st[x[0]]);
+  const same=v.length===3&&st.p===st.c&&st.c===st.b;e.textContent=!v.length?'No scan saved yet.':'Last scan: '+(same?st.p:v.map(x=>x[1]+' '+st[x[0]]).join(' · '))+'.'}
+ SEO.hooks.push(()=>{tiles();extrasLine();place();last()});
+ /* the report stays closed when the scan found nothing to do */
+ const sb=g('scanall');if(sb){const run=sb.onclick;sb.onclick=async function(){const old=g('replink');if(old)old.remove();await run.call(this);const st=g('scanallst'),pre=rep&&rep.querySelector('pre');if(!pre||!st)return;
+   const t=pre.textContent,quiet=!/Not scanned|[1-9][\d,]* need attention|dropped|improved|\d new|no longer listed|missing|lack/.test(t);
+   if(quiet){rep.hidden=true;st.textContent='Done. Nothing needs attention, no change since the previous scan.';const b=document.createElement('button');b.type='button';b.className='lk';b.id='replink';b.textContent='Show report';b.onclick=()=>{rep.hidden=false;b.remove()};st.after(b)}}}
+ try{draw()}catch(e){console.error(e)}})();
 </script>
 </body></html>
