@@ -959,6 +959,16 @@ b.onclick=async()=>{b.disabled=true;let ok=0,bad=0,log=[];const R=(window.__rows
  const sb=g('scanall');if(sb){const run=sb.onclick;sb.onclick=async function(){const old=g('replink');if(old)old.remove();await run.call(this);const st=g('scanallst'),pre=rep&&rep.querySelector('pre');if(!pre||!st)return;
    const t=pre.textContent,quiet=!/Not scanned|[1-9][\d,]* need attention|dropped|improved|\d new|no longer listed|missing|lack/.test(t);
    if(quiet){rep.hidden=true;st.textContent='Done. Nothing needs attention, no change since the previous scan.';const b=document.createElement('button');b.type='button';b.className='lk';b.id='replink';b.textContent='Show report';b.onclick=()=>{rep.hidden=false;b.remove()};st.after(b)}}}
+ /* the top button shows the live progress of each scan step */
+ if(sb){const pr=document.createElement('div');pr.id='scanprog';pr.hidden=true;pr.innerHTML='<i></i>';sb.parentNode.after(pr);
+  const c2=document.createElement('style');c2.textContent='#scanprog{height:6px;border-radius:4px;background:var(--grid);overflow:hidden;max-width:28rem;margin:2px 0 6px}#scanprog i{display:block;height:100%;width:0;background:var(--ok);border-radius:4px;transition:width .3s}';document.head.appendChild(c2);
+  const steps=[['p','scanst','products'],['c','scanstc','collections'],['b','scanstb','blogs']];let cur=-1;
+  setInterval(()=>{const st=g('scanallst');if(!sb.disabled||!st){if(!pr.hidden){pr.hidden=true;cur=-1}return}
+   const m=/^Scanning (products|collections|blogs)/.exec(st.textContent);if(m)cur=steps.findIndex(x=>x[2]===m[1]);if(cur<0)return;
+   const sp=steps[cur],el=g(sp[1]),t=el?el.textContent:'',n=/([\d,]+)/.exec(t.replace(/^[^\d]*/,'')),done=n?Number(n[1].replace(/,/g,'')):0,tot=(SEO.tot&&SEO.tot[sp[0]])||0;
+   const part=/^Done/.test(t)?1:tot?Math.min(1,done/tot):0;
+   st.textContent='Scanning '+sp[2]+' ('+(cur+1)+' of 3)'+(done?': '+f0(done)+(tot?' of about '+f0(tot):''):'')+'…';
+   pr.hidden=false;pr.firstChild.style.width=Math.round((cur+part)/3*100)+'%'},400)}
  try{draw()}catch(e){console.error(e)}})();
 </script>
 </body></html>
