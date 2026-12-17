@@ -21,3 +21,14 @@ Then click "Rescan products" on the SEO Score page.
 - **Bulk fixes** change product text in the store. They sit in their own box and need a second click to confirm.
 - `collection:` tags do not count toward the 5-10 tag total.
 - Export: "Export to-fix list" and "Export everything" save a CSV with barcodes.
+
+## Version 6 (December 2026)
+
+- Compact top area: one header row, slim number tiles, the list of changes opens from its tile.
+- The list opens on "All" when nothing needs attention. The toolbar and the column headings stay in view.
+- Filters: vendor, score range, has video, changed since last scan. Column selector (saved in the browser).
+- Bulk actions: select lines, then "Fix selected", "Rescan selected" or "Mark done selected".
+- "Scan changed only": scans the products changed after the last scan, then all collections and blogs.
+- View and Rescan buttons on each line. Product thumbnail, vendor, image count and last change date.
+- An opened line shows every check with pass or fail and the measured value, the score history and the last fix.
+- "Mark done" asks for a reason. The reason is saved with the marked-done list in the store.

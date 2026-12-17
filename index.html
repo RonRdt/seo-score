@@ -80,7 +80,7 @@ td.ac{text-align:right;white-space:nowrap}
 <div class="card"><h2>Average by brand</h2><p class="note">Brands with 25+ products that average below 100, lowest first.</p><div class="bars" id="brands"></div></div></div>
 <div class="card" style="margin-top:12px"><h2>Products</h2><p class="note">Weakest first. Click a heading to sort, or a line to see why it failed.</p>
 <div class="tools"><input type="search" id="qp" placeholder="Search by name, barcode or check" aria-label="Search products"><button class="fb on" data-g="p" data-f="attn">Needs attention</button><button class="fb" data-g="p" data-f="done">Marked done</button><button class="fb" data-g="p" data-f="all">All</button></div>
-<div class="tw"><table id="tp"><thead><tr><th data-k="handle" tabindex="0">Product</th><th data-k="score" tabindex="0">Score</th><th class="hn" data-k="failed_checks" tabindex="0">Fails</th><th class="hn" data-k="top_fixes" tabindex="0">Fix first</th><th class="nos"></th></tr></thead><tbody></tbody></table></div></div>
+<div class="tw"><table id="tp"><thead><tr><th class="nos c-sel"><input type="checkbox" aria-label="Select all lines in the list" title="Select all lines in the list"></th><th data-k="handle" tabindex="0">Product</th><th data-k="score" tabindex="0">Score</th><th class="hn" data-k="failed_checks" tabindex="0">Fails</th><th class="hn" data-k="top_fixes" tabindex="0">Fix first</th><th class="hn" data-k="vendor" tabindex="0">Vendor</th><th class="hn" data-k="imgs" tabindex="0">Images</th><th class="hn" data-k="upd" tabindex="0">Updated</th><th class="nos"></th></tr></thead><tbody></tbody></table></div></div>
 <div class="card" style="margin-top:12px"><h2>Extra checks</h2><p class="note">Not part of the score.</p><div id="xp"></div></div></section>
 <section id="secc" class="pane"><div class="top"><div><h2>Collections</h2><p class="note">Collection pages with their after-content and FAQs.</p></div><div class="bar" id="barc"></div></div>
 <div class="kpis" style="margin-top:12px"><div class="kpi"><div class="l">Collections scored</div><div class="v" id="c1"></div></div><div class="kpi"><div class="l">Average score</div><div class="v" id="c2"></div></div><div class="kpi g"><div class="l">Scoring 90 or more</div><div class="v" id="c3"></div></div></div>
@@ -88,7 +88,7 @@ td.ac{text-align:right;white-space:nowrap}
 <div class="card"><h2>Most common failures</h2><p class="note">Collections failing each check.</p><div class="bars" id="cf"></div></div></div>
 <div class="card" style="margin-top:12px"><h2>Collections</h2><p class="note">Weakest first. Click a heading to sort, or a line to see why it failed.</p>
 <div class="tools"><input type="search" id="qc" placeholder="Search collections" aria-label="Search collections"><button class="fb on" data-g="c" data-f="attn">Needs attention</button><button class="fb" data-g="c" data-f="done">Marked done</button><button class="fb" data-g="c" data-f="all">All</button></div>
-<div class="tw"><table id="tc"><thead><tr><th data-k="handle" tabindex="0">Collection</th><th data-k="score" tabindex="0">Score</th><th class="hn" data-k="critical fails" tabindex="0">Critical fails</th><th class="hn" data-k="major fails" tabindex="0">Major fails</th><th class="hn" data-k="minor fails" tabindex="0">Minor fails</th><th class="nos"></th></tr></thead><tbody></tbody></table></div></div>
+<div class="tw"><table id="tc"><thead><tr><th class="nos c-sel"><input type="checkbox" aria-label="Select all lines in the list" title="Select all lines in the list"></th><th data-k="handle" tabindex="0">Collection</th><th data-k="score" tabindex="0">Score</th><th class="hn" data-k="critical fails" tabindex="0">Critical fails</th><th class="hn" data-k="major fails" tabindex="0">Major fails</th><th class="hn" data-k="minor fails" tabindex="0">Minor fails</th><th class="hn" data-k="upd" tabindex="0">Updated</th><th class="nos"></th></tr></thead><tbody></tbody></table></div></div>
 <div class="card" style="margin-top:12px"><h2>Extra checks</h2><p class="note">Not part of the score.</p><div id="xc"></div></div></section>
 <section id="secb" style="display:none" class="pane"><div class="top"><div><h2>Blogs</h2><p class="note" id="bnote">Articles in the Tips &amp; Knowledge blog.</p></div><div class="bar" id="barb"></div></div>
 <div class="kpis" style="margin-top:12px"><div class="kpi"><div class="l">Articles scored</div><div class="v" id="b1"></div><div class="s" id="b1s"></div></div><div class="kpi"><div class="l">Average score</div><div class="v" id="b2"></div></div><div class="kpi g"><div class="l">Scoring 90 or more</div><div class="v" id="b3"></div></div><div class="kpi w"><div class="l">Below 80</div><div class="v" id="b4"></div></div></div>
@@ -96,7 +96,7 @@ td.ac{text-align:right;white-space:nowrap}
 <div class="card"><h2>Most common failures</h2><p class="note">Articles failing each check.</p><div class="bars" id="bf"></div></div></div>
 <div class="card" style="margin-top:12px"><h2>Articles</h2><p class="note">Weakest first. Click a heading to sort, or a line to see why it failed.</p>
 <div class="tools"><input type="search" id="qb" placeholder="Search articles" aria-label="Search articles"><button class="fb on" data-g="b" data-f="attn">Needs attention</button><button class="fb" data-g="b" data-f="done">Marked done</button><button class="fb" data-g="b" data-f="all">All</button><button class="fb" data-g="b" data-f="hid">Hidden</button></div>
-<div class="tw"><table id="tb"><thead><tr><th data-k="handle" tabindex="0">Article</th><th data-k="status" tabindex="0">Status</th><th data-k="score" tabindex="0">Score</th><th class="hn" data-k="words" tabindex="0">Words</th><th class="hn" data-k="top_fixes" tabindex="0">Fix first</th><th class="nos"></th></tr></thead><tbody></tbody></table></div></div></section>
+<div class="tw"><table id="tb"><thead><tr><th class="nos c-sel"><input type="checkbox" aria-label="Select all lines in the list" title="Select all lines in the list"></th><th data-k="handle" tabindex="0">Article</th><th data-k="status" tabindex="0">Status</th><th data-k="score" tabindex="0">Score</th><th class="hn" data-k="words" tabindex="0">Words</th><th class="hn" data-k="top_fixes" tabindex="0">Fix first</th><th class="hn" data-k="upd" tabindex="0">Updated</th><th class="nos"></th></tr></thead><tbody></tbody></table></div></div></section>
 <details class="how"><summary>How scores work</summary><p>Our own checklist for wedoart-il.com, replacing the Avada audit. Keyword checks use the title and handle to pick each page's main keyword.</p><p>Every check has a weight: critical 3, major 2, minor 1. The score is the share of weight that passes. Products and collections follow the product and collection checklists. Blog articles are checked for:</p>
 <ul><li>Critical: 600+ words, keyword in title, first sentence and an H2/H3, density 1-1.5%, meta description 150-160 characters, English handle (2-5 words, 43 characters max), featured image with alt text, internal links to active products, no medical-sounding wording, no negative or uncertain sentences, no prices.</li><li>Major: 2+ product links, a neutral external link, 3+ headings, meta title 60 characters max with the keyword early, keyword in meta description, no stop words in the handle, at least one tag.</li><li>Minor: sentences under 20 words, meta title different from meta description, alt text 125 characters max.</li></ul></details>
 </div>
@@ -110,26 +110,26 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('seoscore',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
  return{get:k=>open().then(db=>new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})).catch(()=>{try{return JSON.parse(localStorage.getItem('seo3_'+k)||'null')}catch(e){return null}}),
  set:(k,v)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})).catch(()=>{try{localStorage.setItem('seo3_'+k,JSON.stringify(v))}catch(e){}})}})();
-const A={p:[],c:[],b:[],full:{p:false,c:false,b:false},keep:{},stamp:{},n:{},diff:{}};
+const A={p:[],c:[],b:[],full:{p:false,c:false,b:false},keep:{},stamp:{},n:{},diff:{},iso:{}};
 const SEO={one:{},hooks:[],sent:[],A,LOC};window.SEO=SEO;window.__A=A;
 async function gqlA(query,variables){const r=await fetch('shopify:admin/api/2025-10/graphql.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables})});
  if(!r.ok)throw new Error('Admin API returned '+r.status);const j=await r.json();if(j.errors)throw new Error(j.errors.map(e=>e.message).join('; '));return j.data}
 SEO.gql=gqlA;
 const S={p:{k:'score',asc:true,q:'',f:'attn',lim:100},c:{k:'score',asc:true,q:'',f:'attn',lim:500},b:{k:'score',asc:true,q:'',f:'attn',lim:500}};
-const ASC=['handle','score','critical fails','major fails','minor fails','top_fixes','status','words','failed_checks'];
+const ASC=['vendor','handle','score','critical fails','major fails','minor fails','top_fixes','status','words','failed_checks'];
 /* snapshot or older saved scans, converted to the item shape */
 const sp=(s,w)=>String(s||'').split('; ').filter(Boolean).map(n=>[n,w,'']);
 function sync(){
  if(!A.full.p&&!A.keep.p)A.p=(D.products_worst||[]).map(r=>({t:'p',handle:r.handle,title:r.title||'',score:num(r.score),fails:sp(r.top_fixes,3),nf:num(r.failed_checks)}));
  if(!A.full.c&&!A.keep.c)A.c=(D.collections||[]).map(r=>({t:'c',handle:r.handle,title:r.title,score:num(r.score),kw:r.keyword,fails:[...sp(r['critical fails'],3),...sp(r['major fails'],2),...sp(r['minor fails'],1)]}));
  if(!A.full.b&&!A.keep.b)A.b=(D.blogs||[]).map(r=>({t:'b',handle:r.handle,title:r.title,status:r.status,score:num(r.score),kw:r.keyword,wc:num(r.words),fails:sp(r.all_fails,3)}))}
-function save(){return idb.set('A',{p:A.p,c:A.c,b:A.b,full:A.full,stamp:A.stamp,n:A.n,diff:A.diff})}
+function save(){return idb.set('A',{p:A.p,c:A.c,b:A.b,full:A.full,stamp:A.stamp,n:A.n,diff:A.diff,iso:A.iso})}
 function diffOf(old,nw){const m=new Map(old.map(x=>[x.handle,x])),seen=new Set(),d={up:[],down:[],added:[],removed:[]};
  nw.forEach(x=>{seen.add(x.handle);const o=m.get(x.handle);if(!o)d.added.push({h:x.handle,ti:x.title,to:x.score});else if(x.score>o.score)d.up.push({h:x.handle,ti:x.title,from:o.score,to:x.score});else if(x.score<o.score)d.down.push({h:x.handle,ti:x.title,from:o.score,to:x.score})});
  old.forEach(o=>{if(!seen.has(o.handle))d.removed.push({h:o.handle,ti:o.title,from:o.score})});return d}
 /* a full scan hands its items over here */
-SEO.set=function(t,items,stamp,raw){sync();if(A.full[t]){const d=diffOf(A[t],items);d.prev=A.stamp[t]||'the saved scan';d.when=stamp;A.diff[t]=d}
- A[t]=items;A.full[t]=true;A.keep[t]=false;A.stamp[t]=stamp;A.n[t]=raw==null?items.length:raw;save();SEO.fresh=SEO.fresh||{};delete SEO.fresh[t];draw()};
+SEO.set=function(t,items,stamp,raw,iso){sync();if(A.full[t]){const d=diffOf(A[t],items);d.prev=A.stamp[t]||'the saved scan';d.when=stamp;A.diff[t]=d}
+ A[t]=items;A.full[t]=true;A.keep[t]=false;A.stamp[t]=stamp;A.iso[t]=iso||new Date(Date.now()-20*6e4).toISOString();A.n[t]=raw==null?items.length:raw;save();SEO.fresh=SEO.fresh||{};delete SEO.fresh[t];draw()};
 const fm=n=>v=>Number(v).toLocaleString('en',{minimumFractionDigits:n,maximumFractionDigits:n});const f0=fm(0),f1=fm(1);
 const $=id=>document.getElementById(id),num=Number;
 function bars(id,rows,lab,val,max,cls,fmt,emptyMsg){const el=$(id);el.textContent='';
@@ -144,7 +144,7 @@ const admOf=it=>it.id?'shopify://admin/'+({p:'products/',c:'collections/',b:'art
 let noteT;function note(msg){let n=$('toast');if(!n){n=document.createElement('div');n.id='toast';n.setAttribute('role','status');document.body.appendChild(n)}n.textContent=msg;n.classList.add('on');clearTimeout(noteT);noteT=setTimeout(()=>n.classList.remove('on'),Math.min(12000,4500+msg.length*35))}
 SEO.note=note;SEO.isDone=it=>isDone(it);
 async function rescanOne(it,btn){const fn=SEO.one[it.t];if(!fn){note('Rescan is not ready yet. Reload the page.');return}
- btn.disabled=true;const t0=btn.textContent;btn.textContent='Scanning…';
+ btn.disabled=true;const t0=btn.textContent;btn.textContent=btn.classList.contains('ic')?'…':'Scanning…';
  try{const n=await fn(it);sync();const arr=A[it.t];const i=arr.findIndex(x=>x.handle===it.handle);if(i>=0)arr[i]=n;else arr.push(n);
   if(A.full[it.t])save();else A.keep[it.t]=true;
   note((n.title||n.handle)+': '+it.score+' → '+n.score+(n.score>=100?' (all checks pass)':''));draw()}
@@ -160,22 +160,29 @@ async function loadDone(){try{const d=await gqlA('{currentAppInstallation{id met
   if(remote&&typeof remote==='object'){const localOnly=Object.keys(DONE).filter(k=>!(k in remote));DONE=Object.assign({},remote,Object.fromEntries(localOnly.map(k=>[k,DONE[k]])));doneWhere='the store';try{localStorage.setItem('seo_done',JSON.stringify(DONE))}catch(e){}if(localOnly.length)await pushDone()}
   else if(Object.keys(DONE).length)await pushDone();else doneWhere='the store';
   draw()}catch(e){}}
-function setDone(it,on){if(on)DONE[dkey(it)]=dsig(it);else delete DONE[dkey(it)];try{localStorage.setItem('seo_done',JSON.stringify(DONE))}catch(e){}draw();pushDone().then(()=>draw())}
+const noteOf=it=>(DONE._notes&&DONE._notes[dkey(it)])||'';
+const typing=()=>{const a=document.activeElement;return!!(a&&a.closest&&a.closest('.nb'))};
+function setDone(it,on){if(on)DONE[dkey(it)]=dsig(it);else{delete DONE[dkey(it)];if(DONE._notes)delete DONE._notes[dkey(it)]}try{localStorage.setItem('seo_done',JSON.stringify(DONE))}catch(e){}draw();pushDone().then(()=>{if(!typing())draw()})}
+function setNote(it,txt){const N=DONE._notes=(DONE._notes&&typeof DONE._notes==='object')?DONE._notes:{};if(txt)N[dkey(it)]=txt;else delete N[dkey(it)];try{localStorage.setItem('seo_done',JSON.stringify(DONE))}catch(e){}draw();pushDone()}
 function acts(it){const f=document.createElement('span');f.className='acts';const a1=admOf(it);
  const mn=document.createElement('details');mn.className='mn';const sm0=document.createElement('summary');sm0.className='lk';sm0.textContent='⋯';sm0.title='More actions';sm0.setAttribute('aria-label','More actions');const pn=document.createElement('div');pn.className='mnp';mn.append(sm0,pn);
  mn.addEventListener('click',e=>e.stopPropagation());const shut=()=>{mn.open=false};
  const mk=(tag,txt,tip)=>{const e=document.createElement(tag);if(tag==='button')e.type='button';e.className='lk';e.textContent=txt;e.title=tip;return e};
  let ed=null;if(a1){ed=mk('a','Edit','Open in the Shopify admin');ed.href=a1;ed.target='_top'}
- const v=mk('a','View','Open on the store');v.href=urlOf(it);v.target='_blank';v.rel='noopener';
- const b=mk('button','Rescan','Score this one again from the store');b.onclick=e=>{e.stopPropagation();shut();note('Scanning '+(it.title||it.handle)+'…');rescanOne(it,b)};
- let dn=null;if(it.score<100){const was=isDone(it);dn=mk('button',was?'Undo done':'Mark done',was?'Put this back in the Needs attention list':'Accept this score as it is and take it off the Needs attention list. It comes back if its failing checks change.');dn.onclick=e=>{e.stopPropagation();shut();setDone(it,!was);note((it.title||it.handle)+(was?': back in the Needs attention list.':': marked done.'))}}
+ const v=mk('a','↗','View on the store');v.href=urlOf(it);v.target='_blank';v.rel='noopener';v.classList.add('ic');v.setAttribute('aria-label','View on the store');
+ const b=mk('button','↻','Rescan: score this one again from the store');b.classList.add('ic');b.setAttribute('aria-label','Rescan');b.onclick=e=>{e.stopPropagation();note('Scanning '+(it.title||it.handle)+'…');rescanOne(it,b)};
  if(it.score<100){const x=document.createElement('button');x.type='button';x.className='lk fx1 pri';x.textContent='Fix';x.title=canFix(it)?'Apply the automatic fix for this item, then rescan it':'No automatic fix for these checks';
   x.onclick=e=>{e.stopPropagation();if(!canFix(it)){note('No automatic fix for: '+it.fails.map(f=>f[0]).join(', ')+'. Use Edit, or ask Claude to rewrite it.');return}
    if(x.dataset.armed!=='1'){x.dataset.armed='1';x.textContent='Confirm fix';x.classList.add('arm');setTimeout(()=>{if(x.dataset.armed==='1'){x.dataset.armed='';x.classList.remove('arm');x.textContent='Fix'}},6000);return}
-   x.dataset.armed='';x.classList.remove('arm');runFix(it,x)};f.appendChild(x);if(ed)pn.appendChild(ed)}
- else if(ed){ed.classList.add('pri');f.appendChild(ed)}
- [v,b,dn].forEach(e=>{if(e)pn.appendChild(e)});[ed,v].forEach(e=>{if(e)e.addEventListener('click',shut)});
- f.appendChild(mn);return f}
+   x.dataset.armed='';x.classList.remove('arm');runFix(it,x)};f.appendChild(x)}
+ if(ed){if(it.score>=100)ed.classList.add('pri');f.appendChild(ed)}
+ f.append(v,b);
+ if(it.score<100){const was=isDone(it),ok=it.t+':'+it.handle;
+  const dn=mk('button',was?'Undo done':'Mark done',was?'Put this back in the Needs attention list':'Accept this score as it is and take it off the Needs attention list. It comes back if its failing checks change.');
+  dn.onclick=e=>{e.stopPropagation();shut();if(was){setDone(it,false);note((it.title||it.handle)+': back in the Needs attention list.')}else{open[ok]=true;SEO.pend=dkey(it);SEO.focusNote=dkey(it);draw()}};pn.appendChild(dn);
+  if(was){const nb=mk('button',noteOf(it)?'Edit reason':'Add reason','Write why this score is accepted');nb.onclick=e=>{e.stopPropagation();shut();open[ok]=true;SEO.focusNote=dkey(it);draw()};pn.appendChild(nb)}
+  f.appendChild(mn)}
+ return f}
 /* Fix: only the changes that need no writing. Each text change is re-scored first and held back if it would break another check. */
 const FIXABLE=['Every video has alt text','Every image has alt text','Alt texts unique and 125 chars max','Internal links point to active products','Keyword density 1-1.5%','Sentences under 20 words'];
 function canFix(it){return it.t==='p'&&!!it.id&&it.fails.some(f=>FIXABLE.includes(f[0])&&(f[0]!=='Keyword density 1-1.5%'||it.dens>1.5))}
@@ -204,37 +211,78 @@ async function runFix(it,btn){btn.disabled=true;btn.textContent='Fixing…';
   note((it.title||it.handle)+': '+(r.done.length?'fixed ('+r.done.join(', ')+'), now '+n.score+'.':(n.score>=100?'already fixed (the video is shared with another product), now 100.':'nothing could be fixed automatically.'))+(r.held.length?' Still open: '+r.held.join('; ')+'.':''));draw()}
  catch(e){console.error('SEO Score fix',e);note('Fix failed: '+(e&&e.message?e.message:e));btn.disabled=false;btn.textContent='Fix'}}
 const WT={3:'Critical',2:'Major',1:'Minor'};
+const VAL={'Description 300-500 words':m=>m.wc+' words','Page text 300+ words':m=>m.wc+' words','Article is 600+ words':m=>m.wc+' words','After-content 50+ words':m=>m.acw+' words',
+ 'Keyword density 1-1.5%':m=>m.dens+'%','Meta description 150-160 chars':m=>m.ml+' characters','Meta title 60 chars max, keyword early':m=>m.tl+' characters',
+ 'Handle 2-5 words, 43 chars max, has keyword':m=>m.hl+' characters','Handle 43 chars max, has keyword':m=>m.hl+' characters','Handle in English, 2-5 words, 43 chars max':m=>m.hl+' characters',
+ 'Exactly 5 FAQs':m=>m.fq+' FAQs','Product has images':m=>m.im+(m.im===1?' image':' images'),'Every image has alt text':m=>(m.im-m.na)+' of '+m.im+' images','Every video has alt text':m=>m.vd?m.vd+(m.vd===1?' video':' videos'):'no video',
+ '2+ internal product links':m=>m.il+' links','A neutral external link':m=>m.el+(m.el===1?' link':' links'),'5-10 meaningful tags':m=>m.tg+' tags','1+ tags':m=>m.tg+(m.tg===1?' tag':' tags'),
+ 'Sentences under 20 words':m=>'longest: '+m.ls+' words','Real H2/H3 headings':m=>m.hd+' headings','Real headings':m=>m.hd+' headings','3+ H2/H3 headings':m=>m.hd+' headings',
+ 'Alt texts unique and 125 chars max':m=>'longest: '+m.al+' characters','Alt text 125 chars max':m=>m.al+' characters','Featured image has alt text':m=>m.al+' characters'};
+function valOf(it,n){if(/^Keyword in/.test(n))return it.kw?'"'+it.kw+'"':'';const m=it.m,f=VAL[n];if(!m||!f)return'';try{const v=String(f(m,it));return /undefined|NaN/.test(v)?'':v}catch(e){return''}}
+function noteBox(it,pend){const w=document.createElement('div');w.className='fl nb';const l=document.createElement('b');l.textContent=pend?'Mark done. Reason (optional):':'Marked done. Reason:';
+ const i=document.createElement('input');i.type='text';i.maxLength=160;i.placeholder='Why is this score accepted?';i.value=noteOf(it);i.setAttribute('aria-label','Reason for marked done');
+ const s=document.createElement('button');s.type='button';s.className='lk pri';s.textContent=pend?'Mark done':'Save';
+ const go=()=>{const txt=i.value.trim();if(pend){SEO.pend=null;const N=DONE._notes=(DONE._notes&&typeof DONE._notes==='object')?DONE._notes:{};if(txt)N[dkey(it)]=txt;setDone(it,true);note((it.title||it.handle)+': marked done.')}else{setNote(it,txt);note(txt?'Reason saved.':'Reason removed.')}};
+ s.onclick=e=>{e.stopPropagation();go()};i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};w.append(l,i,s);
+ if(pend){const c=document.createElement('button');c.type='button';c.className='lk';c.textContent='Cancel';c.onclick=e=>{e.stopPropagation();SEO.pend=null;draw()};w.appendChild(c)}
+ if(SEO.focusNote===dkey(it)){SEO.focusNote=null;setTimeout(()=>{try{i.focus()}catch(e){}},0)}return w}
+const dLong=s=>{if(!s)return'';const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('en',{dateStyle:'medium'})};
 function detailOf(it){const d=document.createElement('div');d.className='det';
+ if(isDone(it))d.appendChild(noteBox(it,false));else if(SEO.pend===dkey(it)&&it.score<100)d.appendChild(noteBox(it,true));
  if(!it.fails.length){const p=document.createElement('p');p.textContent='All checks pass.';d.appendChild(p)}
  it.fails.forEach(f=>{const r=document.createElement('div');r.className='fl';const w=document.createElement('span');w.className='wt w'+f[1];w.textContent=WT[f[1]]||'';const n=document.createElement('b');n.textContent=f[0];r.append(w,n);
   if(f[2]){const s=document.createElement('span');s.className='why';s.textContent=f[2];r.appendChild(s)}d.appendChild(r)});
- const meta=[];if(it.kw)meta.push('Main keyword: '+it.kw);if(it.barcode)meta.push('Barcode: '+it.barcode);if(it.vid)meta.push('Product video: yes'+(it.vid>1?' ('+it.vid+')':''));meta.push('Handle: '+it.handle);if(it.loc&&it.loc.length)meta.push('FAQs missing in: '+it.loc.join(', '));
+ const ck=SEO.CK&&SEO.CK[it.t];if(ck&&!(it.nf&&it.nf>it.fails.length)){const bad=new Set(it.fails.map(f=>f[0])),ps=ck.filter(c=>!bad.has(c[0]));
+  if(ps.length){const dt=document.createElement('details');dt.className='pck';dt.open=SEO.pckOpen!==false;dt.ontoggle=()=>{SEO.pckOpen=dt.open};const sm=document.createElement('summary');sm.textContent=ps.length+' of '+ck.length+' checks pass'+(it.m?'':' (scan again to see the measured values)');dt.appendChild(sm);
+   const gr=document.createElement('div');gr.className='pcg';ps.forEach(c=>{const r=document.createElement('div');r.className='pc';const o=document.createElement('span');o.className='okm';o.textContent='✓';const n=document.createElement('span');n.textContent=c[0];r.append(o,n);
+    const v=valOf(it,c[0]);if(v){const s=document.createElement('span');s.className='why';s.textContent=v;r.appendChild(s)}gr.appendChild(r)});dt.appendChild(gr);d.appendChild(dt)}}
+ const meta=[];if(it.kw)meta.push('Main keyword: '+it.kw);if(it.barcode)meta.push('Barcode: '+it.barcode);if(it.vendor)meta.push('Vendor: '+it.vendor);if(it.title)meta.push('Title: '+it.title.length+' characters');
+ if(it.vid)meta.push('Product video: yes'+(it.vid>1?' ('+it.vid+')':''));meta.push('Handle: '+it.handle);if(it.upd)meta.push('Last change in the store: '+dLong(it.upd));
+ if(it.loc)meta.push(it.loc.length?'FAQs missing in: '+it.loc.join(', '):'FAQ languages: all '+LOC.length+' complete');
  if(it.nf&&it.nf>it.fails.length)meta.push((it.nf-it.fails.length)+' more failing checks. Rescan to list them.');
- const m=document.createElement('p');m.className='note';m.textContent=meta.join(' · ');d.appendChild(m);return d}
+ const m=document.createElement('p');m.className='note';m.textContent=meta.join(' · ');d.appendChild(m);
+ const hs=[];const h=SEO.histOf&&SEO.histOf(it);if(h)hs.push('Score history: '+h.map(x=>x[1]+' ('+(x[0]?dLong(x[0]):'earlier')+')').join(' → '));const fx=SEO.fixOf&&SEO.fixOf(it);if(fx)hs.push('Last fix by the app: '+dLong(fx[0])+(fx[1]?' ('+fx[1]+')':''));
+ if(hs.length){const p=document.createElement('p');p.className='note';p.textContent=hs.join(' · ');d.appendChild(p)}
+ return d}
 const failsW=(it,w)=>it.fails.filter(f=>f[1]===w).map(f=>f[0]);
-const sortVal=(it,k)=>k==='handle'?(it.title||it.handle).toLowerCase():k==='score'?it.score:k==='failed_checks'?(it.nf||it.fails.length):k==='words'?(it.wc||0):k==='status'?(it.status||''):k==='critical fails'?failsW(it,3).join():k==='major fails'?failsW(it,2).join():k==='minor fails'?failsW(it,1).join():(it.fails[0]||[''])[0];
-const COLS={p:['handle','score','failed_checks','top_fixes','acts'],c:['handle','score','critical fails','major fails','minor fails','acts'],b:['handle','status','score','words','top_fixes','acts']};
+const sortVal=(it,k)=>k==='handle'?(it.title||it.handle).toLowerCase():k==='score'?it.score:k==='failed_checks'?(it.nf||it.fails.length):k==='words'?(it.wc||0):k==='status'?(it.status||''):k==='vendor'?(it.vendor||'').toLowerCase():k==='imgs'?((it.m&&it.m.im)||0):k==='upd'?(it.upd||''):k==='critical fails'?failsW(it,3).join():k==='major fails'?failsW(it,2).join():k==='minor fails'?failsW(it,1).join():(it.fails[0]||[''])[0];
+const COLS={p:['sel','handle','score','failed_checks','top_fixes','vendor','imgs','upd','acts'],c:['sel','handle','score','critical fails','major fails','minor fails','upd','acts'],b:['sel','handle','status','score','words','top_fixes','upd','acts']};
 const open={};
-function table(id,key){const st=S[key],cols=COLS[key],tb=$(id).querySelector('tbody');tb.textContent='';const s=st.q.trim().toLowerCase(),f=st.f||'all';
+const SEL={p:new Set(),c:new Set(),b:new Set()};SEO.SEL=SEL;SEO.view={};
+const thumbOf=u=>u?u+(u.includes('?')?'&':'?')+'width=80':'';
+const dShort=s=>{if(!s)return'';const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('en',d.getFullYear()===new Date().getFullYear()?{month:'short',day:'numeric'}:{month:'short',day:'numeric',year:'numeric'})};
+function diffMap(t){const d=A.diff[t],m=new Map();if(d){d.up.forEach(x=>m.set(x.h,x.from));d.down.forEach(x=>m.set(x.h,x.from));d.added.forEach(x=>m.set(x.h,'new'))}return m}
+SEO.diffMap=diffMap;
+const RNG={'100':r=>r.score>=100,'90':r=>r.score>=90&&r.score<100,'70':r=>r.score>=70&&r.score<90,'0':r=>r.score<70};
+function table(id,key){const st=S[key],cols=COLS[key],tb=$(id).querySelector('tbody');tb.textContent='';const s=st.q.trim().toLowerCase(),f=st.f||'all',dm=diffMap(key),rng=RNG[st.rng||''];
  const data=A[key].filter(r=>(!s||[r.title,r.handle,r.barcode,r.vendor,r.kw].some(v=>String(v||'').toLowerCase().includes(s))||r.fails.some(x=>x[0].toLowerCase().includes(s)))
-  &&(f==='all'||(f==='attn'&&r.score<100&&!isDone(r))||(f==='done'&&isDone(r))||(f==='lt100'&&r.score<100)||(f==='lt90'&&r.score<90)||(f==='ge90'&&r.score>=90)||(f==='100'&&r.score>=100)||(f==='hid'&&r.status==='Hidden')));
+  &&(f==='all'||(f==='attn'&&r.score<100&&!isDone(r))||(f==='done'&&isDone(r))||(f==='lt100'&&r.score<100)||(f==='lt90'&&r.score<90)||(f==='ge90'&&r.score>=90)||(f==='100'&&r.score>=100)||(f==='hid'&&r.status==='Hidden'))
+  &&(!st.ven||(r.vendor||'Other')===st.ven)&&(!rng||rng(r))&&(!st.vid||r.vid)&&(!st.chg||dm.has(r.handle)));
+ SEO.view[key]=data;const extra=!!(st.ven||st.rng||st.vid||st.chg);
  $(id).querySelectorAll('th').forEach(th=>{const on=th.dataset.k===st.k;th.classList.toggle('sorted',on);th.classList.toggle('desc',on&&!st.asc);if(th.dataset.k)th.setAttribute('aria-sort',on?(st.asc?'ascending':'descending'):'none')});
  data.sort((a,b)=>{const x=sortVal(a,st.k),y=sortVal(b,st.k);const c=typeof x==='number'?x-y:String(x).localeCompare(String(y));return (st.asc?c:-c)||String(a.handle).localeCompare(String(b.handle))});
  const msg=t=>{const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=cols.length;td.className='empty';td.textContent=t;tr.appendChild(td);tb.appendChild(tr);return td};
- if(!data.length){const w={p:'product',c:'collection',b:'article'}[key];msg(f==='attn'&&!s?'Nothing needs attention. Every '+w+' is at 100 or marked done.':f==='done'&&!s?'No '+w+' is marked done.':f==='lt100'&&!s?'Nothing is below 100.':f==='lt90'&&!s?'Nothing is below 90.':'No matches.');return}
+ if(!data.length){const w={p:'product',c:'collection',b:'article'}[key];msg(extra||s?'No matches.':f==='attn'?'Nothing needs attention. Every '+w+' is at 100 or marked done.':f==='done'?'No '+w+' is marked done.':f==='lt100'?'Nothing is below 100.':f==='lt90'?'Nothing is below 90.':'No matches.');return}
  data.slice(0,st.lim).forEach(r=>{const tr=document.createElement('tr');tr.className='row';const ok=key+':'+r.handle;
   cols.forEach(c=>{const td=document.createElement('td');
-  if(c==='score'){const v=r.score;const p=document.createElement('span');p.className='pill '+(v>=90?'pg':v>=70?'pm':'pb');p.textContent=v;td.appendChild(p);if(isDone(r)){const dn=document.createElement('span');dn.className='st hd dnb';dn.textContent='Done';dn.title='Marked done: accepted as it is';td.appendChild(dn)}}
-  else if(c==='handle'){td.className='h';td.textContent=r.title||r.handle;const sm2=document.createElement('small');sm2.textContent=(r.barcode?r.barcode+' · ':'')+(r.title?r.handle:'')+(r.vid?' · ▶ video':'');if(sm2.textContent)td.appendChild(sm2)}
+  if(c==='sel'){const cb=document.createElement('input');cb.type='checkbox';cb.checked=SEL[key].has(r.handle);cb.setAttribute('aria-label','Select '+(r.title||r.handle));cb.onclick=e=>{e.stopPropagation();if(cb.checked)SEL[key].add(r.handle);else SEL[key].delete(r.handle);if(SEO.selChanged)SEO.selChanged()};td.appendChild(cb)}
+  else if(c==='score'){const v=r.score;const p=document.createElement('span');p.className='pill '+(v>=90?'pg':v>=70?'pm':'pb');p.textContent=v;td.appendChild(p);if(isDone(r)){const dn=document.createElement('span');dn.className='st hd dnb';dn.textContent='Done';dn.title=noteOf(r)?'Marked done: '+noteOf(r):'Marked done: accepted as it is';td.appendChild(dn)}
+   const fr=dm.get(r.handle);if(fr==='new'||(typeof fr==='number'&&fr!==v)){const dl=document.createElement('span');dl.className='dl '+(fr==='new'?'nw':v>fr?'up':'dn');dl.textContent=fr==='new'?'new':(v>fr?'▲ ':'▼ ')+'from '+fr;dl.title=fr==='new'?'New since the previous scan':'Score in the previous scan: '+fr;td.appendChild(dl)}}
+  else if(c==='handle'){td.className='h';const w=document.createElement('div');w.className='pr';let im;if(r.img){im=document.createElement('img');im.src=thumbOf(r.img);im.alt='';im.loading='lazy';im.width=36;im.height=36}else{im=document.createElement('span');im.className='ph'}
+   const tx=document.createElement('div');tx.textContent=r.title||r.handle;const sm2=document.createElement('small');sm2.textContent=(r.barcode?r.barcode+' · ':'')+(r.title?r.handle:'')+(r.vid?' · ▶ video':'');if(sm2.textContent)tx.appendChild(sm2);
+   if(isDone(r)&&noteOf(r)){const nn=document.createElement('small');nn.className='dnn';nn.textContent='Done: '+noteOf(r);tx.appendChild(nn)}w.append(im,tx);td.appendChild(w)}
   else if(c==='status'){const p=document.createElement('span');p.className='st '+(r.status==='Visible'?'v':'hd');p.textContent=r.status||'';td.appendChild(p)}
   else if(c==='top_fixes'){td.className='hn';td.appendChild(chipsOf(r.fails.map(x=>x[0]),key==='p'?2:3))}
   else if(c==='critical fails'||c==='major fails'||c==='minor fails'){td.className='hn';td.appendChild(chipsOf(failsW(r,c[0]==='c'?3:c[1]==='a'?2:1),3))}
   else if(c==='acts'){td.className='ac';td.appendChild(acts(r))}
-  else{td.textContent=c==='failed_checks'?(r.nf||r.fails.length):(r.wc||'');td.className='num hn'}tr.appendChild(td)});
+  else if(c==='vendor'){td.className='hn';td.textContent=r.vendor||''}
+  else if(c==='imgs'){td.className='num hn';if(r.m){td.textContent=r.m.im;if(r.m.na)td.title=r.m.na+' without alt text'}}
+  else if(c==='upd'){td.className='hn';td.textContent=dShort(r.upd);td.title=r.upd?'Last change in the store: '+new Date(r.upd).toLocaleString('en',{dateStyle:'medium',timeStyle:'short'}):''}
+  else{td.textContent=c==='failed_checks'?(r.nf||r.fails.length):(r.wc||'');td.className='num hn'}td.classList.add('c-'+c.replace(/\W+/g,'_'));tr.appendChild(td)});
   tb.appendChild(tr);
   const dr=document.createElement('tr');dr.className='drow';dr.hidden=!open[ok];const dd=document.createElement('td');dd.colSpan=cols.length;dr.appendChild(dd);tb.appendChild(dr);
   const fill=()=>{if(!dd.firstChild)dd.appendChild(detailOf(r))};if(open[ok])fill();
-  tr.onclick=e=>{if(e.target.closest('a,button'))return;open[ok]=!open[ok];fill();dr.hidden=!open[ok];tr.classList.toggle('open',open[ok])};tr.classList.toggle('open',!!open[ok])});
+  tr.onclick=e=>{if(e.target.closest('a,button,input,label,details'))return;open[ok]=!open[ok];fill();dr.hidden=!open[ok];tr.classList.toggle('open',open[ok])};tr.classList.toggle('open',!!open[ok])});
  if(data.length>st.lim){const td=msg('Showing '+f0(st.lim)+' of '+f0(data.length)+'. ');const b=document.createElement('button');b.className='fb';b.textContent='Show more';b.onclick=()=>{st.lim+=200;draw()};td.appendChild(b)}}
 function head(id,key){$(id).querySelectorAll('th[data-k]').forEach(th=>{const go=()=>{const st=S[key],k=th.dataset.k;if(st.k===k)st.asc=!st.asc;else{st.k=k;st.asc=ASC.includes(k)}draw()};th.onclick=go;th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
 document.querySelectorAll('.fb[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fb[data-g="'+b.dataset.g+'"]').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[b.dataset.g].f=b.dataset.f;draw()});
@@ -364,7 +412,7 @@ const t0=(()=>{try{return localStorage.getItem('seotab')}catch(e){return null}})
 draw();
 /* saved scans from earlier visits, then a cheap count to spot items added since */
 loadDone();
-idb.get('A').then(s=>{if(s&&s.full){['p','c','b'].forEach(t=>{if(s.full[t]){A[t]=s[t]||[];A.full[t]=true}});Object.assign(A.stamp,s.stamp||{});Object.assign(A.n,s.n||{});Object.assign(A.diff,s.diff||{});draw()}
+idb.get('A').then(s=>{if(s&&s.full){['p','c','b'].forEach(t=>{if(s.full[t]){A[t]=s[t]||[];A.full[t]=true}});Object.assign(A.stamp,s.stamp||{});Object.assign(A.n,s.n||{});Object.assign(A.diff,s.diff||{});Object.assign(A.iso,s.iso||{});draw()}
  return gqlA('{productsCount(query:"status:active"){count} collectionsCount{count}}')}).then(d=>{SEO.fresh={};
  if(A.full.p&&d.productsCount&&A.n.p!=null&&d.productsCount.count!==A.n.p)SEO.fresh.p=[d.productsCount.count,A.n.p];
  if(A.full.c&&d.collectionsCount&&A.n.c!=null&&d.collectionsCount.count!==A.n.c)SEO.fresh.c=[d.collectionsCount.count,A.n.c];attention()}).catch(()=>{});
@@ -376,7 +424,7 @@ const STOP=new Set('a an and the of for to in on with by from at or is are your 
 const CLAIM=/\b(treat|treats|treatment|cure|cures|heal|heals|healing|prevent|prevents|detox|clinical|clinically|anti-inflammatory|hypoallergenic|repair|repairs|disease|infection|eczema|psoriasis|acne|cancer|diabetes)\b/i;
 const NEG=/\b(we don't know|we do not know|cannot find|can't find|not available|unknown|no information)\b/i;
 const LF=SEO.LOC.map(l=>'l_'+l.slice(0,2)+':metafield(namespace:"faqs",key:"settings_'+l+'"){id}').join(' ');
-const FIELDS=`id handle title vendor tags descriptionHtml seo{title description} variants(first:1){nodes{barcode sku}}
+const FIELDS=`id handle title vendor tags updatedAt descriptionHtml seo{title description} variants(first:1){nodes{barcode sku}}
  media(first:20){nodes{alt mediaContentType ... on MediaImage{image{url}}}} f1:metafield(namespace:"faqs",key:"settings"){value} f2:metafield(namespace:"faqs",key:"settings_en"){value} `+LF;
 const Q=`query($c:String){products(first:25,after:$c,query:"status:active"){pageInfo{hasNextPage endCursor}nodes{${FIELDS}}}}`;
 const words=t=>(t.match(/[\p{L}\p{N}'’-]+/gu)||[]);
@@ -426,14 +474,16 @@ function score(p,live){
   'Sentences under 20 words':longS.length+' long, first: "'+(longS[0]||'').slice(0,140)+'"','2+ internal product links':internal.length+' links','Meta title 60 chars max, keyword early':mt.length+' characters: "'+mt+'"',
   'Keyword in meta description':'The meta description lacks "'+kw+'"','No stop words in handle':'Stop words: '+hw.filter(w=>STOP.has(w)).join(', '),'Keyword in an FAQ answer':'No FAQ answer contains "'+kw+'"',
   'Every image has alt text':alts.filter(a=>!a).length+' images without alt text','Every video has alt text':valts.filter(a=>!a).length+' product video'+(valts.filter(a=>!a).length===1?'':'s')+' without alt text','5-10 meaningful tags':p.tags.filter(t=>!/^collection:/.test(t)).length+' tags (collection: tags are not counted)','No claim-word tags':'Tags: '+p.tags.filter(t=>CLAIM.test(t)).join(', ')};
- let tot=0,got=0;const fails=[];C.forEach(([n,w,ok])=>{tot+=w;if(ok)got+=w;else fails.push([n,w,info[n]||''])});
- fails.sort((a,b)=>b[1]-a[1]);return{score:Math.round(got/tot*100),fails,kw,occ,wc,dens,longs:longS.slice(0,6).map(s=>s.slice(0,240))}
+ let tot=0,got=0;const fails=[];C.forEach(([n,w,ok])=>{tot+=w;if(ok)got+=w;else fails.push([n,w,info[n]||''])});(SEO.CK=SEO.CK||{}).p=C.map(c=>[c[0],c[1]]);
+ fails.sort((a,b)=>b[1]-a[1]);return{score:Math.round(got/tot*100),fails,kw,occ,wc,dens,longs:longS.slice(0,6).map(s=>s.slice(0,240)),lk:internal,
+  m:{wc,dens:+dens.toFixed(2),ml:md.length,tl:mt.length,hl:p.handle.length,fq:qs.length,im:imgs.length,na:alts.filter(a=>!a).length,vd:valts.length,il:internal.length,el:external.length,tg:p.tags.filter(t=>!/^collection:/.test(t)).length,ls:sents.reduce((a,x)=>Math.max(a,words(x).length),0),hd:heads.length,al:alts.reduce((a,x)=>Math.max(a,x.length),0)}}
 }
+try{score({handle:'a-b',title:'',tags:[],descriptionHtml:'',media:{nodes:[]}},{has:()=>true})}catch(e){}
 const HAIR=/\b(shampoo|conditioner|hair|hairspray|scalp|curls?|leave-in|dandruff)\b/i;
 const NOTHAIR=/textile|laundry|carpet|fabric|hair remov|depilat|face and scalp|shaving|beard/i;
 function compact(r){const p=r.p,v=p.variants&&p.variants.nodes[0],has=p.tags.includes('collection:hair-care');
  const looks=(HAIR.test(p.title)||p.tags.some(t=>/^hair-type:|^type:(shampoo|conditioner|hair)/i.test(t)))&&!NOTHAIR.test(p.title);
- return{t:'p',id:p.id,handle:p.handle,title:p.title,vendor:p.vendor||'',barcode:(v&&(v.barcode||v.sku))||'',score:r.score,fails:r.fails,kw:r.kw,occ:r.occ,wc:r.wc,dens:+r.dens.toFixed(2),tags:p.tags,vid:p.media.nodes.filter(m=>m.mediaContentType==='VIDEO'||m.mediaContentType==='EXTERNAL_VIDEO').length||undefined,
+ return{t:'p',id:p.id,handle:p.handle,title:p.title,vendor:p.vendor||'',m:r.m,lk:r.lk,upd:p.updatedAt,img:((p.media.nodes.find(x=>x.image&&x.image.url)||{}).image||{}).url,barcode:(v&&(v.barcode||v.sku))||'',score:r.score,fails:r.fails,kw:r.kw,occ:r.occ,wc:r.wc,dens:+r.dens.toFixed(2),tags:p.tags,vid:p.media.nodes.filter(m=>m.mediaContentType==='VIDEO'||m.mediaContentType==='EXTERNAL_VIDEO').length||undefined,
   loc:'l_he' in p?SEO.LOC.filter(l=>!p['l_'+l.slice(0,2)]):undefined,hair:looks&&!has?'missing':has&&!looks?'extra':'',longs:r.fails.some(f=>f[0]==='Sentences under 20 words')?r.longs:undefined}}
 SEO.one.p=async it=>{const d=it.id?await gql('query($id:ID!){product(id:$id){'+FIELDS+'}}',{id:it.id}):await gql('query($h:String!){product:productByIdentifier(identifier:{handle:$h}){'+FIELDS+'}}',{h:it.handle});
  const p=d.product;if(!p)throw new Error('Product not found');const live=window.__live||(SEO.A.full.p?new Set(SEO.A.p.map(x=>x.handle)):{has:()=>true});const r={p,...score(p,live)};
@@ -464,7 +514,7 @@ const STOP=new Set('a an and the of for to in on with by from at or is are your 
 const CLAIM=/\b(treat|treats|treatment|cure|cures|heal|heals|healing|prevent|prevents|detox|clinical|clinically|anti-inflammatory|hypoallergenic|repair|repairs|disease|infection|eczema|psoriasis|acne|cancer|diabetes)\b/i;
 const NEG=/\b(we don't know|we do not know|cannot find|can't find|not available|unknown|no information)\b/i;
 const LF=SEO.LOC.map(l=>'l_'+l.slice(0,2)+':metafield(namespace:"faqs",key:"settings_'+l+'"){id}').join(' ');
-const FIELDS=`id handle title descriptionHtml seo{title description}
+const FIELDS=`id handle title updatedAt image{url} descriptionHtml seo{title description}
  ac:metafield(namespace:"avadaSEO",key:"after_content"){value} f1:metafield(namespace:"faqs",key:"settings"){value} f2:metafield(namespace:"faqs",key:"settings_en"){value} `+LF;
 const Q=`query($c:String){collections(first:40,after:$c){pageInfo{hasNextPage endCursor}nodes{${FIELDS}}}}`;
 const words=t=>(t.match(/[\p{L}\p{N}'’-]+/gu)||[]);
@@ -496,9 +546,11 @@ function score(c){
   'Keyword density 1-1.5%':dens.toFixed(2)+'% ('+occ+' uses of "'+kw+'" in '+wc+' words)','Keyword in collection title':'The title lacks "'+kw+'"','Meta description 150-160 chars':md.length+' characters','Handle 43 chars max, has keyword':c.handle.length+' characters',
   'Exactly 5 FAQs':qs.length+' FAQs','No medical-sounding wording':cm?'The word "'+cm[0]+'" in "'+txt.slice(Math.max(0,cm.index-40),cm.index+cm[0].length+40).trim()+'"':'','Sentences under 20 words':longS.length+' long, first: "'+(longS[0]||'').slice(0,140)+'"',
   'Meta title 60 chars max, keyword early':mt.length+' characters: "'+mt+'"','Keyword in meta description':'The meta description lacks "'+kw+'"','No stop words in handle':'Stop words: '+hw.filter(w=>STOP.has(w)&&!nameW.has(w)).join(', '),'Keyword in an FAQ answer':'No FAQ answer contains "'+kw+'"'};
- let tot=0,got=0;const fails=[];C.forEach(([n,w,ok])=>{tot+=w;if(ok)got+=w;else fails.push([n,w,info[n]||''])});fails.sort((a,b)=>b[1]-a[1]);
- return{t:'c',id:c.id,handle:c.handle,title:c.title,score:Math.round(got/tot*100),kw,fails,loc:'l_he' in c?SEO.LOC.filter(l=>!c['l_'+l.slice(0,2)]):undefined}
+ let tot=0,got=0;const fails=[];C.forEach(([n,w,ok])=>{tot+=w;if(ok)got+=w;else fails.push([n,w,info[n]||''])});fails.sort((a,b)=>b[1]-a[1]);(SEO.CK=SEO.CK||{}).c=C.map(x=>[x[0],x[1]]);
+ return{t:'c',id:c.id,handle:c.handle,title:c.title,score:Math.round(got/tot*100),kw,fails,upd:c.updatedAt,img:c.image&&c.image.url||undefined,
+  m:{wc,acw,dens:+dens.toFixed(2),ml:md.length,tl:mt.length,hl:c.handle.length,fq:qs.length,ls:sents.reduce((a,x)=>Math.max(a,words(x).length),0),hd:heads.length},loc:'l_he' in c?SEO.LOC.filter(l=>!c['l_'+l.slice(0,2)]):undefined}
 }
+try{score({handle:'a-b',title:''})}catch(e){}
 SEO.one.c=async it=>{const d=it.id?await gql('query($id:ID!){collection(id:$id){'+FIELDS+'}}',{id:it.id}):await gql('query($h:String!){collection:collectionByIdentifier(identifier:{handle:$h}){'+FIELDS+'}}',{h:it.handle});
  if(!d.collection)throw new Error('Collection not found');return score(d.collection)};
 async function gql(query,variables){const r=await fetch('shopify:admin/api/2025-10/graphql.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables})});
@@ -558,10 +610,11 @@ function blogScore(a,live){
   'Internal links point to active products':dead.length?'Dead links: '+dead.join(', '):'','No medical-sounding wording':cm?'The word "'+cm[0]+'" in "'+txt.slice(Math.max(0,cm.index-40),cm.index+cm[0].length+40).trim()+'"':'',
   'No prices in the post':pr?'Found "'+txt.slice(Math.max(0,pr.index-20),pr.index+pr[0].length+20).trim()+'"':'','2+ internal product links':internal.length+' links','3+ H2/H3 headings':heads.length+' headings',
   'Meta title 60 chars max, keyword early':mt.length+' characters: "'+mt+'"','Keyword in meta description':'The meta description lacks "'+kw+'"','Sentences under 20 words':longS.length+' long, first: "'+(longS[0]||'').slice(0,140)+'"','Alt text 125 chars max':alt.length+' characters'};
- let tot=0,got=0;const fails=[];C.forEach(([n,w,ok])=>{tot+=w;if(ok)got+=w;else fails.push([n,w,info[n]||''])});fails.sort((x,y)=>y[1]-x[1]);
- return{score:Math.round(got/tot*100),fails,kw,wc}}
+ let tot=0,got=0;const fails=[];C.forEach(([n,w,ok])=>{tot+=w;if(ok)got+=w;else fails.push([n,w,info[n]||''])});fails.sort((x,y)=>y[1]-x[1]);(SEO.CK=SEO.CK||{}).b=C.map(x=>[x[0],x[1]]);
+ return{score:Math.round(got/tot*100),fails,kw,wc,m:{wc,dens:+dens.toFixed(2),ml:md.length,tl:mt.length,hl:a.handle.length,il:internal.length,el:external.length,hd:heads.length,tg:(a.tags||[]).length,ls:sents.reduce((x,y)=>Math.max(x,bwords(y).length),0),al:alt.length}}}
+try{blogScore({handle:'a-b',title:'',body:''},{has:()=>true})}catch(e){}
 
-const AF='id handle title isPublished tags body image{url altText} blog{handle} mt:metafield(namespace:"global",key:"title_tag"){value} md:metafield(namespace:"global",key:"description_tag"){value}';
+const AF='id handle title isPublished updatedAt tags body image{url altText} blog{handle} mt:metafield(namespace:"global",key:"title_tag"){value} md:metafield(namespace:"global",key:"description_tag"){value}';
 const Q=`query($c:String){articles(first:40,after:$c){pageInfo{hasNextPage endCursor}nodes{${AF}}}}`;
 const QP=`query($c:String){products(first:250,after:$c,query:"status:active"){pageInfo{hasNextPage endCursor}nodes{handle}}}`;
 async function gql(query,variables){const r=await fetch('shopify:admin/api/2025-10/graphql.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables})});
@@ -573,7 +626,7 @@ async function scan(st){const arts=await pages(Q,'articles',st,'articles');
  const stamp=new Date().toLocaleString('en',{dateStyle:'medium',timeStyle:'short'});
  SEO.set('b',arts.map(a=>item(a,live)),stamp);return stamp}
 function item(a,live){const r=blogScore({handle:a.handle,title:a.title,tags:a.tags,body:a.body,image:a.image,seo:{title:a.mt&&a.mt.value||'',description:a.md&&a.md.value||''}},live);
- return{t:'b',id:a.id,handle:a.handle,title:a.title,blog:a.blog&&a.blog.handle,status:a.isPublished?'Visible':'Hidden',score:r.score,kw:r.kw,wc:r.wc,fails:r.fails}}
+ return{t:'b',id:a.id,handle:a.handle,title:a.title,blog:a.blog&&a.blog.handle,status:a.isPublished?'Visible':'Hidden',score:r.score,kw:r.kw,wc:r.wc,fails:r.fails,m:r.m,upd:a.updatedAt,img:a.image&&a.image.url||undefined}}
 SEO.one.b=async it=>{let a;if(it.id){a=(await gql('query($id:ID!){article(id:$id){'+AF+'}}',{id:it.id})).article}else{a=(await gql('query($q:String!){articles(first:1,query:$q){nodes{'+AF+'}}}',{q:'handle:'+it.handle})).articles.nodes[0]}
  if(!a)throw new Error('Article not found');const live=window.__live||(SEO.A.full.p?new Set(SEO.A.p.map(x=>x.handle)):{has:()=>true});return item(a,live)};
 function apply(stamp){const el=document.getElementById('scannedb');if(el)el.textContent='Blogs rescanned '+stamp+'.';draw()}
@@ -969,6 +1022,126 @@ b.onclick=async()=>{b.disabled=true;let ok=0,bad=0,log=[];const R=(window.__rows
    const part=/^Done/.test(t)?1:tot?Math.min(1,done/tot):0;
    st.textContent='Scanning '+sp[2]+' ('+(cur+1)+' of 3)'+(done?': '+f0(done)+(tot?' of about '+f0(tot):''):'')+'…';
    pr.hidden=false;pr.firstChild.style.width=Math.round((cur+part)/3*100)+'%'},400)}
+ try{draw()}catch(e){console.error(e)}})();
+</script>
+<script>
+/* v6: compact top, fixed toolbar, more filters, bulk actions, quick scan, column selector, score history, reason for done */
+(function(){const g=id=>document.getElementById(id),T=['p','c','b'],W={p:'product',c:'collection',b:'article'};
+ const OPT={p:[['failed_checks','Fails'],['top_fixes','Fix first'],['vendor','Vendor'],['imgs','Images'],['upd','Updated']],c:[['critical fails','Critical fails'],['major fails','Major fails'],['minor fails','Minor fails'],['upd','Updated']],b:[['status','Status'],['words','Words'],['top_fixes','Fix first'],['upd','Updated']]};
+ const slug=c=>c.replace(/\W+/g,'_');
+ const css=document.createElement('style');css.textContent='.sc{max-width:1280px;gap:10px;padding-top:12px}'
+ +'header{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}header h1{font-size:18px}header h1 img{width:22px;height:22px}header>div:not(#scanprog){margin:0!important}'
+ +'header .lede{order:5;margin:0;font-size:13px}header .lede.ok{padding:3px 10px}#scanprog{order:6;flex-basis:100%;margin:0}'
+ +'.pane>.top{display:none}.kpis.v5{display:flex;flex-wrap:wrap;gap:8px;margin-top:0!important}.kpis.v5 .kpi{display:flex;align-items:baseline;gap:8px;padding:6px 12px 6px 14px;border-radius:10px}'
+ +'.kpis.v5 .kpi:before{inset:0 auto 0 0;width:3px;height:auto}.kpis.v5 .kpi .v{font-size:16px;margin:0;line-height:1.3}.kpi.clk{cursor:pointer}.kpi.clk:hover{background:var(--grid)}.kpi.clk .s:after{content:" \\00b7  show list"}'
+ +'.tcard{margin-top:8px!important;padding-top:6px}.tcard>h2,.tcard>.note{display:none}'
+ +'.tcard>.tools{position:sticky;top:56px;z-index:5;background:var(--panel);margin:0;padding:8px 0}.tcard th{top:calc(56px + var(--tbh,92px))}'
+ +'.tl2{order:9;flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tl2 select{font:inherit;font-size:12.5px;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg);max-width:13rem}'
+ +'.fb.sm{font-size:12.5px;padding:3px 10px}.tl2 .note{margin:0}.colm>summary{font-weight:400!important;letter-spacing:0!important}.colm .mnp{right:auto;left:0}.colm label{display:flex;gap:8px;align-items:center;padding:5px 10px;font-size:13px;cursor:pointer;border-radius:7px;white-space:nowrap}.colm label:hover{background:var(--grid)}'
+ +'.selbar[hidden]{display:none}.selbar{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto;padding:3px 8px;border-radius:9px;background:var(--pm);color:var(--pmf)}.selbar b{font-weight:600;font-size:12.5px;margin-right:2px}'
+ +'th.c-sel,td.c-sel{width:30px;padding-right:0}th.c-sel input,td.c-sel input{margin:2px 0 0;cursor:pointer}td.c-score{white-space:nowrap}.tcard th,.tcard td{padding-left:8px;padding-right:8px}.tcard td.h{min-width:13.5rem}.tcard th.c-top_fixes{width:10rem}.tcard td .chip{white-space:normal}'
+ +'.pr{display:flex;gap:10px;align-items:center}.pr img,.pr .ph{flex:none;width:36px;height:36px;border-radius:6px;object-fit:contain;background:#fff;box-shadow:0 0 0 1px var(--line)}.pr .ph{background:var(--grid)}.pr>div{min-width:0}td.h small.dnn{color:var(--pmf);background:var(--pm);display:inline-block;padding:0 6px;border-radius:5px;margin-top:2px}'
+ +'.dl{font-size:11px;font-weight:600;margin-left:6px}.dl.up{color:var(--ok)}.dl.dn{color:var(--bad)}.dl.nw{color:var(--mut)}.lk.ic{padding:2px 7px;font-size:13px}'
+ +'.pck summary{cursor:pointer;color:var(--mut);font-size:12.5px}.pcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:3px 22px;margin-top:6px;font-size:12.5px}.pc{display:flex;gap:6px;align-items:baseline}.pc .okm{color:var(--ok);font-weight:700}.pc .why{color:var(--mut);margin-left:auto;white-space:nowrap;padding-left:8px}'
+ +'.nb input{flex:1 1 16rem;max-width:30rem;padding:4px 8px;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:12.5px;background:var(--panel);color:var(--fg)}#chg .top{margin-bottom:2px}'
+ +[].concat(...T.map(t=>OPT[t].map(o=>o[0]))).filter((v,i,a)=>a.indexOf(v)===i).map(k=>'table.h-'+slug(k)+' .c-'+slug(k)+'{display:none}').join('')
+ +'@media(max-width:700px){.tcard>.tools{position:static}.tcard th{top:0}.selbar{margin-left:0}}';document.head.appendChild(css);
+ T.forEach(t=>{const tb=g('t'+t);tb.closest('.card').classList.add('tcard');tb.querySelectorAll('th[data-k]').forEach(th=>th.classList.add('c-'+slug(th.dataset.k)))});
+ /* the list of changes opens from its tile */
+ let chgOpen=false;const ch1=changes;changes=function(){ch1();if(!chgOpen)g('chg').hidden=true};
+ {const h=g('chg').querySelector('h2');if(h){const top=document.createElement('div');top.className='top';h.before(top);const x=document.createElement('button');x.type='button';x.className='lk';x.textContent='Hide';x.onclick=()=>{chgOpen=false;changes()};top.append(h,x)}}
+ document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('.kpis.v5 .kpi.clk');if(k){chgOpen=!chgOpen;changes()}});
+ /* the list opens on All when nothing needs attention, until you pick a filter */
+ const userF={};document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.fb[data-f]');if(b)userF[b.dataset.g]=true},true);
+ const d0=draw;draw=function(){try{sync();T.forEach(t=>{if(userF[t])return;const want=A[t].some(r=>r.score<100&&!isDone(r))?'attn':'all';if(S[t].f!==want&&(S[t].f==='attn'||S[t].f==='all')){S[t].f=want;document.querySelectorAll('.fb[data-g="'+t+'"]').forEach(x=>x.classList.toggle('on',x.dataset.f===want))}})}catch(e){console.error(e)}return d0.apply(this,arguments)};
+ /* score history and the date of the last fix */
+ let H={},Hready=false,Ht;const today=()=>new Date().toISOString().slice(0,10);
+ function rec(){if(!Hready)return;let dirty=false;const d=today();T.forEach(t=>{if(!A.full[t])return;const dm=SEO.diffMap(t);A[t].forEach(r=>{const k=t+':'+r.handle,a=H[k];
+   if(!a){const fr=dm.get(r.handle);H[k]=typeof fr==='number'&&fr!==r.score?[['',fr],[d,r.score]]:[[d,r.score]];dirty=true}else if(a[a.length-1][1]!==r.score){a.push([d,r.score]);if(a.length>6)a.splice(1,a.length-6);dirty=true}})});
+  if(dirty){clearTimeout(Ht);Ht=setTimeout(()=>{idb.set('H',H)},800)}}
+ SEO.histOf=it=>{const a=H[it.t+':'+it.handle];return a&&a.length>1?a:null};
+ idb.get('H').then(h=>{if(h&&typeof h==='object')H=h;Hready=true;rec()}).catch(()=>{Hready=true});
+ let FX={};try{FX=JSON.parse(localStorage.getItem('seo_fixed')||'{}')||{}}catch(e){FX={}}
+ SEO.fixOf=it=>FX[it.t+':'+it.handle]||null;
+ const fo0=fixOne;fixOne=async function(it){const r=await fo0(it);if(r&&r.done&&r.done.length){FX[it.t+':'+it.handle]=[new Date().toISOString(),r.done.join(', ')];try{localStorage.setItem('seo_fixed',JSON.stringify(FX))}catch(e){}}return r};
+ /* second toolbar line: filters, columns, count, selection */
+ let HID={p:['failed_checks'],c:[],b:[]};try{const h=JSON.parse(localStorage.getItem('seo_cols')||'null');if(h)HID=Object.assign(HID,h)}catch(e){}
+ const cols=t=>OPT[t].forEach(o=>g('t'+t).classList.toggle('h-'+slug(o[0]),HID[t].includes(o[0])));
+ const put=(t,it,n)=>{const i=A[t].findIndex(x=>x.handle===it.handle);if(i>=0)A[t][i]=n};
+ async function bulk(t,kind,btn){const items=A[t].filter(r=>SEL[t].has(r.handle));if(!items.length)return;const lab=g('seln'+t),bar=g('sel'+t);
+  const lock=on=>bar.querySelectorAll('button').forEach(b=>{b.disabled=on});
+  const fin=msg=>{if(A.full[t])save();else A.keep[t]=true;SEL[t].clear();lock(false);draw();note(msg)};
+  if(kind==='done'){const todo=items.filter(r=>r.score<100&&!isDone(r));if(!todo.length){note('The selected '+W[t]+'s are at 100 or are already marked done.');return}
+   todo.forEach(r=>{DONE[dkey(r)]=dsig(r)});try{localStorage.setItem('seo_done',JSON.stringify(DONE))}catch(e){}SEL[t].clear();draw();pushDone().then(()=>draw());note(plural(todo.length,W[t])+' marked done. Open a line to add the reason.');return}
+  if(kind==='fix'){const todo=items.filter(canFix);if(!todo.length){note('No automatic fix for the selected products. Use Edit, or ask Claude to rewrite them.');return}
+   if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='Confirm: fix '+todo.length;btn.classList.add('arm');setTimeout(()=>{if(btn.dataset.armed==='1'){btn.dataset.armed='';btn.classList.remove('arm');btn.textContent='Fix selected'}},6000);return}
+   btn.dataset.armed='';btn.classList.remove('arm');btn.textContent='Fix selected';lock(true);let ok=0,same=0,bad=0;
+   for(const it of todo){try{const r=await fixOne(it);const n=await SEO.one.p(it);put(t,it,n);if(r.done.length)ok++;else same++}catch(e){bad++;console.error('SEO Score bulk fix',it.handle,e)}lab.textContent='Fixing '+(ok+same+bad)+' of '+todo.length+'…'}
+   fin('Fix selected: '+ok+' fixed, '+same+' need a manual edit'+(bad?', '+bad+' failed':'')+(items.length>todo.length?'. '+(items.length-todo.length)+' had no automatic fix':'')+'.');return}
+  if(items.length>400){note('Too many lines for a selected rescan. Use "Scan all and report".');return}
+  lock(true);let ok=0,bad=0;const q=items.slice();
+  await Promise.all([0,1,2].map(async()=>{while(q.length){const it=q.shift();try{put(t,it,await SEO.one[t](it));ok++}catch(e){bad++;console.error('SEO Score bulk rescan',it.handle,e)}lab.textContent='Rescanning '+(ok+bad)+' of '+items.length+'…'}}));
+  fin('Rescan selected: '+ok+' scanned'+(bad?', '+bad+' failed':'')+'.')}
+ T.forEach(t=>{const st=S[t],tl=g('t'+t).closest('.card').querySelector('.tools'),r=document.createElement('div');r.className='tl2';
+  r.innerHTML=(t==='p'?'<select id="venp" aria-label="Vendor"><option value="">All vendors</option></select>':'')
+   +'<select id="rng'+t+'" aria-label="Score range"><option value="">All scores</option><option value="100">100</option><option value="90">90 to 99</option><option value="70">70 to 89</option><option value="0">Below 70</option></select>'
+   +(t==='p'?'<button type="button" class="fb sm" id="vidp" title="Only products with a product video">Has video</button>':'')
+   +'<button type="button" class="fb sm" id="chg'+t+'" title="Only lines with a new or changed score in the last scan">Changed since last scan</button>'
+   +'<details class="mn colm"><summary class="fb sm" title="Show or hide columns">Columns</summary><div class="mnp">'+OPT[t].map(o=>'<label><input type="checkbox" data-c="'+o[0]+'"> '+o[1]+'</label>').join('')+'</div></details>'
+   +'<button type="button" class="lk" id="clr'+t+'" hidden>Clear filters</button><span class="note" id="cnt'+t+'"></span>'
+   +'<span class="selbar" id="sel'+t+'" hidden><b id="seln'+t+'"></b>'+(t==='p'?'<button type="button" class="lk" id="sfixp" title="Apply the automatic fix to each selected product, then rescan it">Fix selected</button>':'')
+   +'<button type="button" class="lk" id="srsc'+t+'">Rescan selected</button><button type="button" class="lk" id="sdone'+t+'">Mark done selected</button><button type="button" class="lk" id="sclr'+t+'">Clear selection</button></span>';
+  tl.appendChild(r);
+  if(g('ven'+t))g('ven'+t).onchange=e=>{st.ven=e.target.value;draw()};
+  g('rng'+t).onchange=e=>{st.rng=e.target.value;draw()};
+  ['vid','chg'].forEach(k=>{const b=g(k+t);if(b)b.onclick=()=>{st[k]=!st[k];draw()}});
+  g('clr'+t).onclick=()=>{st.ven='';st.rng='';st.vid=false;st.chg=false;draw()};
+  r.querySelectorAll('input[data-c]').forEach(cb=>{cb.checked=!HID[t].includes(cb.dataset.c);cb.onchange=()=>{HID[t]=HID[t].filter(x=>x!==cb.dataset.c);if(!cb.checked)HID[t].push(cb.dataset.c);try{localStorage.setItem('seo_cols',JSON.stringify(HID))}catch(e){}cols(t)}});
+  cols(t);
+  const hc=g('t'+t).querySelector('thead input');if(hc)hc.onclick=e=>{e.stopPropagation();const v=SEO.view[t]||[];if(hc.checked)v.forEach(x=>SEL[t].add(x.handle));else SEL[t].clear();draw()};
+  g('sclr'+t).onclick=()=>{SEL[t].clear();draw()};g('srsc'+t).onclick=function(){bulk(t,'rescan',this)};g('sdone'+t).onclick=function(){bulk(t,'done',this)};if(g('sfix'+t))g('sfix'+t).onclick=function(){bulk(t,'fix',this)};
+  if(window.ResizeObserver)new ResizeObserver(()=>{tl.parentNode.style.setProperty('--tbh',tl.offsetHeight+'px')}).observe(tl)});
+ function ui(){T.forEach(t=>{const st=S[t],v=SEO.view[t]||[],tot=A[t].length,vs=g('ven'+t);
+   if(vs){const m={};A[t].forEach(r=>{const k=r.vendor||'Other';m[k]=(m[k]||0)+1});const ks=Object.keys(m).sort((a,b)=>a.localeCompare(b)),sig=ks.length+':'+tot;
+    if(vs.dataset.k!==sig){vs.dataset.k=sig;vs.textContent='';const o0=document.createElement('option');o0.value='';o0.textContent='All vendors ('+ks.length+')';vs.appendChild(o0);ks.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k+' ('+m[k]+')';vs.appendChild(o)})}
+    if(st.ven&&!m[st.ven])st.ven='';vs.value=st.ven||''}
+   g('rng'+t).value=st.rng||'';['vid','chg'].forEach(k=>{const b=g(k+t);if(b)b.classList.toggle('on',!!st[k])});
+   g('clr'+t).hidden=!(st.ven||st.rng||st.vid||st.chg);g('cnt'+t).textContent=f0(v.length)+' of '+f0(tot)+' '+W[t]+'s';
+   const live=new Set(A[t].map(x=>x.handle));SEL[t].forEach(h=>{if(!live.has(h))SEL[t].delete(h)});
+   const n=SEL[t].size,bar=g('sel'+t);if(!bar.querySelector('button:disabled')){bar.hidden=!n;g('seln'+t).textContent=n+' selected'}
+   const hc=g('t'+t).querySelector('thead input');if(hc){hc.checked=v.length>0&&v.every(x=>SEL[t].has(x.handle));hc.indeterminate=!hc.checked&&n>0}
+   const k=g('sec'+t).querySelector('.kpis.v5'),d=A.diff&&A.diff[t];if(k&&k.children[2]){const any=d&&(d.up.length+d.down.length+d.added.length+d.removed.length)>0;k.children[2].classList.toggle('clk',!!any);k.children[2].title=any?'Show or hide the list of changes':''}})}
+ SEO.selChanged=ui;SEO.hooks.push(()=>{ui();rec()});
+ /* Scan changed only: products edited after the last scan, then all collections and blogs */
+ const sb=g('scanall');
+ if(sb){const qb=document.createElement('button');qb.type='button';qb.className='fb';qb.id='scanchg';qb.textContent='Scan changed only';qb.title='Scans only the products that changed in the store after the last scan, then all collections and blogs. Use "Scan all and report" for a full check.';sb.after(qb);
+  const rq=async(q,v)=>{let t=0;for(;;){try{return await gqlA(q,v)}catch(e){if(++t>3)throw e;await new Promise(r=>setTimeout(r,1500*t))}}};
+  const wait=id=>new Promise(res=>{const el=g(id);let n=0;const tm=setInterval(()=>{const s=el?el.textContent:'Done';n++;if(/^Done|failed|Needs the/i.test(s)||n>1200){clearInterval(tm);res(n>1200?'failed: timed out':s)}},400)});
+  qb.onclick=async()=>{const st=g('scanallst'),pr=g('scanprog');
+   if(sb.disabled)return;if(!A.full.p){note('Run "Scan all and report" one time first.');return}
+   let iso=A.iso.p;if(!iso){const d=Date.parse(A.stamp.p||'');if(!isNaN(d))iso=new Date(d-30*6e4).toISOString()}
+   if(!iso){note('The date of the last scan is not saved. Run "Scan all and report" one time first.');return}
+   const old=g('replink');if(old)old.remove();const rep=g('rep');if(rep)rep.hidden=true;
+   sb.disabled=qb.disabled=true;const t0=new Date().toISOString(),bar=p=>{if(pr){pr.hidden=false;pr.firstChild.style.width=Math.round(Math.min(1,p)*100)+'%'}};
+   try{st.textContent='Reading the product list…';bar(.02);const tot=(SEO.tot&&SEO.tot.p)||A.p.length||1,hs=[];let c=null,more=true;
+    while(more){const d=await rq('query($c:String){products(first:250,after:$c,query:"status:active"){pageInfo{hasNextPage endCursor}nodes{handle}}}',{c});hs.push(...d.products.nodes.map(n=>n.handle));more=d.products.pageInfo.hasNextPage;c=d.products.pageInfo.endCursor;st.textContent='Reading the product list: '+f0(hs.length)+' of about '+f0(tot)+'…';bar(.3*hs.length/tot)}
+    const live=new Set(hs);window.__live=live;const q="status:active updated_at:>='"+iso+"'";
+    const cn=(await rq('query($q:String!){productsCount(query:$q){count}}',{q})).productsCount.count,ch=[];c=null;more=cn>0;
+    if(cn>600)throw new Error(f0(cn)+' products changed. Use "Scan all and report"');
+    const Q='query($c:String,$q:String!){products(first:25,after:$c,query:$q){pageInfo{hasNextPage endCursor}nodes{'+SEO.P.FIELDS+'}}}';
+    while(more){const d=await rq(Q,{c,q});ch.push(...d.products.nodes);more=d.products.pageInfo.hasNextPage;c=d.products.pageInfo.endCursor;st.textContent='Scanning changed products: '+f0(ch.length)+' of '+f0(Math.max(cn,ch.length))+'…';bar(.3+.3*ch.length/Math.max(cn,ch.length,1))}
+    const fresh=new Map();ch.forEach(p=>{const r={p,...SEO.P.score(p,live)};if(window.__rows){const i=window.__rows.findIndex(x=>x.p.handle===p.handle);if(i>=0)window.__rows[i]=r;else window.__rows.push(r)}fresh.set(p.handle,SEO.P.compact(r))});
+    const keep=A.p.filter(x=>live.has(x.handle)&&!fresh.has(x.handle)),have=new Set(keep.map(x=>x.handle));
+    const DL='Internal links point to active products',todo=[...hs.filter(h=>!have.has(h)&&!fresh.has(h)).map(h=>({t:'p',handle:h})),...keep.filter(x=>x.lk?x.lk.some(h=>!live.has(h))!==x.fails.some(f=>f[0]===DL):x.fails.some(f=>f[0]===DL))];
+    if(todo.length>300)throw new Error('Too many products are new or have changed links. Use "Scan all and report"');
+    let k=0;for(const it of todo){const n=await SEO.one.p(it);fresh.set(n.handle,n);k++;st.textContent='Checking new products and links: '+k+' of '+todo.length+'…';bar(.6+.1*k/todo.length)}
+    const stamp=new Date().toLocaleString('en',{dateStyle:'medium',timeStyle:'short'});
+    SEO.set('p',keep.filter(x=>!fresh.has(x.handle)).concat([...fresh.values()]),stamp,hs.length,t0);
+    const bad=[];let i=0;for(const s of [['rescanc','scanstc','Collections'],['rescanb','scanstb','Blogs']]){st.textContent=s[2]+': scanning…';bar(.72+.14*i++);const btn=g(s[0]),el=g(s[1]);if(!btn||btn.disabled){bad.push(s[2]);continue}if(el)el.textContent='';btn.click();const r=await wait(s[1]);if(/failed|Needs the/i.test(r))bad.push(s[2]+' ('+r+')')}
+    bar(1);const low=T.reduce((a,t)=>a+A[t].filter(r=>r.score<100&&!isDone(r)).length,0);
+    st.textContent='Done. '+plural(fresh.size,'changed product')+' scanned, plus all collections and blogs. '+(low?plural(low,'item')+(low===1?' needs':' need')+' attention.':'Nothing needs attention.')+(bad.length?' Not scanned: '+bad.join(', ')+'.':'')}
+   catch(e){console.error('SEO Score quick scan',e);st.textContent='Quick scan stopped: '+(e&&e.message?e.message:e)+'.'}
+   sb.disabled=qb.disabled=false}}
  try{draw()}catch(e){console.error(e)}})();
 </script>
 </body></html>
