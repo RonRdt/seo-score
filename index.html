@@ -1111,7 +1111,8 @@ b.onclick=async()=>{b.disabled=true;let ok=0,bad=0,log=[];const R=(window.__rows
    const n=SEL[t].size,bar=g('sel'+t);if(!bar.querySelector('button:disabled')){bar.hidden=!n;g('seln'+t).textContent=n+' selected'}
    const hc=g('t'+t).querySelector('thead input');if(hc){hc.checked=v.length>0&&v.every(x=>SEL[t].has(x.handle));hc.indeterminate=!hc.checked&&n>0}
    const k=g('sec'+t).querySelector('.kpis.v5'),d=A.diff&&A.diff[t];if(k&&k.children[2]){const any=d&&(d.up.length+d.down.length+d.added.length+d.removed.length)>0;k.children[2].classList.toggle('clk',!!any);k.children[2].title=any?'Show or hide the list of changes':''}})}
- SEO.selChanged=ui;SEO.hooks.push(()=>{ui();rec()});
+ const last1=()=>{const e=g('lastscan'),i=A.iso||{};if(e&&i.p&&i.c&&i.b){const v=[i.p,i.c,i.b].map(x=>Date.parse(x));if(Math.max(...v)-Math.min(...v)<15*6e4)e.textContent='Last scan: '+[A.stamp.p,A.stamp.c,A.stamp.b][v.indexOf(Math.max(...v))]+'.'}};
+ SEO.selChanged=ui;SEO.hooks.push(()=>{ui();rec();last1()});
  /* Scan changed only: products edited after the last scan, then all collections and blogs */
  const sb=g('scanall');
  if(sb){const qb=document.createElement('button');qb.type='button';qb.className='fb';qb.id='scanchg';qb.textContent='Scan changed only';qb.title='Scans only the products that changed in the store after the last scan, then all collections and blogs. Use "Scan all and report" for a full check.';sb.after(qb);
