@@ -80,7 +80,7 @@ const FILL=[
  ...['Magnesium','Zinc','Iron','Calcium','Selenium','Iodine','Vitamin C','Vitamin E','Vitamin A','Collagen','Spirulina','Probiotics'].map(n=>['dietary-supplements',n,'t',new RegExp('\\b'+n+'\\b','i')]),['dietary-supplements','Vitamin D','t',/\bvitamin d3?\b/i],['dietary-supplements','Vitamin B','t',/\b(vitamin )?b(1|2|3|5|6|7|9|12|-complex| complex)\b/i],['dietary-supplements','Omega fatty acids','t',/\bomega\b/i],
 ].filter(r=>r[1][0]==='*'||idOf(r[0],r[1]));
 /* points that Ron or an earlier check settled: never shown again (barcode -> values) */
-const SETTLED={'7290100629147':['Vegan'],'7290015458993':['Gluten-free']};
+const SETTLED={'7290100629147':['Vegan'],'7290104963063':['Vegan','No artificial colors'],'7290118550389':['Argan oil'],'7290018855126':['Vegan'],'7290015458993':['Gluten-free']};
 /* the same fact in the other field is enough */
 const SISTER={'product-certifications-standards':'dietary-preferences','dietary-preferences':'product-certifications-standards'};
 /* fields that count toward the score when the page gives the value; the others are shown as "can be filled" and do not count */
@@ -95,7 +95,7 @@ function check(p){const pts=[];if(!p.metafields)return pts;const cat=p.category?
  const seen=new Set();
  CONTRA.forEach(([keys,val,wh,re])=>keys.forEach(k=>{const id=idOf(k,val);if(!id||!mf[k]||!mf[k].includes(id)||ok.includes(val)||seen.has(k+val))return;
   if(/^(No artificial fragrance|Unscented|Fragrance-free)$/.test(val)&&/lavido/i.test(p.vendor||''))return; /* natural oils give the scent */
-  const why=find(where[wh],re);if(!why)return;seen.add(k+val);pts.push({id:k+':-'+val,kind:'wrong',key:k,field:label(k),value:val,say:'"'+val+'" does not agree with the page',why,out:[id],in:[]})}));
+  let why=find(where[wh],re);if(!why)return;if(val==='Vegan'){const nv=/[^.|]*\bnot (suitable for )?vegans?\b[^.|]*\.?/i.exec(P.text);if(nv)why=nv[0].trim()}seen.add(k+val);pts.push({id:k+':-'+val,kind:'wrong',key:k,field:label(k),value:val,say:'"'+val+'" does not agree with the page',why,out:[id],in:[]})}));
  /* SPF */
  const sm=/\bSPF ?(\d+)(\+)?/i.exec(P.title);
  if(mf['spf-level']&&sm){const want=idOf('spf-level','SPF '+sm[1]+(sm[2]||'')),have=mf['spf-level'];if(want&&!have.includes(want))pts.push({id:'spf-level:'+nameOf(want),kind:'wrong',key:'spf-level',field:label('spf-level'),value:have.map(nameOf).join(', '),say:'The title says '+nameOf(want)+', the field says '+have.map(nameOf).join(', '),why:P.title,out:have,in:[want]})}
@@ -109,19 +109,22 @@ function check(p){const pts=[];if(!p.metafields)return pts;const cat=p.category?
  FILL.forEach(([k,val,wh,re,not])=>{if(mf[k]||!allowed.has(k))return;if(k==='detailed-ingredients'&&!/^(hb-1-9|fb)/.test(cat))return;const src=wh==='t'?P.title:wh==='i'?P.inci:wh==='x'?P.text:P.title+' | '+P.text;if(not&&not.test(src))return;const why=find(src,re);if(!why)return;let v=val;
   if(val[0]==='*'){const m=re.exec(src);v=val==='*spf'?'SPF '+m[1]+(m[2]||''):m[1][0].toUpperCase()+m[1].slice(1).toLowerCase()}
   const id=idOf(k,v);if(!id||ok.includes(v))return;const sis=SISTER[k];if(sis&&mf[sis]&&mf[sis].includes(idOf(sis,v)))return;(add[k]=add[k]||[]).push([v,id,why])});
+ if(add['dietary-preferences']&&add['product-certifications-standards']){const c=new Set(add['product-certifications-standards'].map(x=>x[0]));add['dietary-preferences']=add['dietary-preferences'].filter(x=>!c.has(x[0]));if(!add['dietary-preferences'].length)delete add['dietary-preferences']}
  Object.entries(add).forEach(([k,a])=>pts.push({id:k+':+'+a.map(x=>x[0]).sort().join(','),kind:COUNTS.has(k)?'empty':'more',key:k,field:label(k),value:a.map(x=>x[0]).join(', '),say:'Empty, and the page says: '+a.map(x=>x[0]).join(', '),why:a[0][2],out:[],in:a.map(x=>x[1])}));
  if(cat&&cat!=='gc'&&allowed.size&&!Object.keys(mf).length)pts.push({id:'none',kind:'empty',key:'none',field:'Category metafields',value:'',say:'No category metafield is filled ('+allowed.size+' fields exist for this category)',why:p.category.fullName||'',out:[],in:[]});
  if((p.ix&&p.ix.value==='false')||(p.fo&&p.fo.value==='false')||(('ix' in p)&&!p.ix)||(('fo' in p)&&!p.fo))pts.push({id:'index',kind:'index',key:'index',field:'Google index settings',value:'',say:'isIndex or isFollow is not "true"',why:'All other products have both on "true".',out:[],in:[]});
  return pts}
 /* "Pairs well with": needs the stock of all products. byId: Map(product id -> {title, vendor, qty, tags, ptype}) */
-function pairs(it,byId,vendorCount){if(!it.pw)return null;const bad=it.pw.filter(id=>{const o=byId.get(id);return !o||!(o.qty>0)});
+const vkey=v=>String(v||'').toLowerCase().trim();
+function pairs(it,byId,vendorCount){if(!it.pw||!(it.qty>0))return null; /* the page of a sold-out product shows similar products by itself */
+ const bad=it.pw.filter(id=>{const o=byId.get(id);return !o||!(o.qty>0)});
  if(bad.length)return{id:'pairs:'+bad.join(','),kind:'pairs',key:'pairs',field:'Pairs well with',value:'',say:bad.length===1?'1 product is sold out or not active':bad.length+' products are sold out or not active',why:bad.map(id=>{const o=byId.get(id);return o?((o.barcode?o.barcode+' ':'')+o.title):'a product that is not active'}).join(' · '),bad};
- if(!it.pw.length&&(vendorCount.get(it.vendor)||0)-(it.qty>0?1:0)>=4&&!/gift card/i.test(it.title))return{id:'pairs:empty',kind:'pairs',key:'pairs',field:'Pairs well with',value:'',say:'Empty, and the brand has other products in stock',why:'',bad:[]};
+ if(!it.pw.length&&(vendorCount.get(vkey(it.vendor))||0)-1>=4&&!/gift card/i.test(it.title))return{id:'pairs:empty',kind:'pairs',key:'pairs',field:'Pairs well with',value:'',say:'Empty, and the brand has other products in stock',why:'',bad:[]};
  return null}
 /* best partners in stock of the same brand: same tags count, the same product name words count against twins */
 const generic=/^(brand:|size:|collection:|\d)/;
 function partners(it,all,n,skip){const T=new Set((it.tags||[]).filter(t=>!generic.test(t))),have=new Set(skip||[]);
- return all.filter(o=>o.id!==it.id&&o.vendor===it.vendor&&o.qty>0&&!have.has(o.id)&&!/gift card/i.test(o.title)).map(o=>{let s=0;(o.tags||[]).forEach(t=>{if(T.has(t))s+=/^(line:|series:)/.test(t)?3:/^type:/.test(t)?0:1});if(o.ptype&&o.ptype!==it.ptype)s+=.5;return[s,o]}).sort((a,b)=>b[0]-a[0]||String(a[1].title).localeCompare(b[1].title)).slice(0,n).map(x=>x[1])}
-const MF={check,pairs,partners,saved,page,label,nameOf,idOf,fieldsOf,known:cat=>!!DATA.cats[cat]};
+ return all.filter(o=>o.id!==it.id&&vkey(o.vendor)===vkey(it.vendor)&&o.qty>0&&!have.has(o.id)&&!/gift card/i.test(o.title)).map(o=>{let s=0;(o.tags||[]).forEach(t=>{if(T.has(t))s+=/^(line:|series:)/.test(t)?3:/^type:/.test(t)?0:1});if(o.ptype&&o.ptype!==it.ptype)s+=.5;return[s,o]}).sort((a,b)=>b[0]-a[0]||String(a[1].title).localeCompare(b[1].title)).slice(0,n).map(x=>x[1])}
+const MF={vkey,check,pairs,partners,saved,page,label,nameOf,idOf,fieldsOf,known:cat=>!!DATA.cats[cat]};
 root.MF=MF;if(typeof module!=='undefined'&&module.exports)module.exports=MF;
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SEO Score</title><link rel="icon" type="image/svg+xml" href="../icon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta name="shopify-api-key" content="9c714332236394a210015a21472420ba">
+<script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
+<link rel="stylesheet" href="app.css?v=7">
+</head><body>
+<script>window.SEO_DRY=true</script><p style="margin:0;padding:5px 20px;background:#fff3d6;color:#7a5200;font:13px sans-serif">Test copy: it reads the store, but it saves nothing.</p>
+<div class="app">
+<header class="hd"><h1><img src="../icon.svg" alt="">SEO Score</h1><span id="last"></span><span class="sp"></span><button class="bt" id="scanall" type="button" title="Reads every product, collection and blog post again (about 3 minutes)">Scan all and report</button><button class="bt pri" id="scanchg" type="button" title="Reads only the products that changed after the last scan, then all collections and blog posts">Scan changed only</button></header>
+<div id="prog" role="status" hidden><span id="ptx"></span><span class="tr"><i id="pbar"></i></span><button class="bt sm" id="pstop" type="button" hidden>Stop</button></div>
+<p id="fresh" hidden></p>
+<section class="card rep" id="rep" hidden></section>
+<nav class="tabs" role="tablist" aria-label="Page type"><button id="tabp" role="tab" type="button">Products<span class="ct" id="ctp"></span></button><button id="tabc" role="tab" type="button">Collections<span class="ct" id="ctc"></span></button><button id="tabb" role="tab" type="button">Blogs<span class="ct" id="ctb"></span></button><button id="tabs" role="tab" type="button">Statistics</button></nav>
+<main id="view"></main>
+</div>
+<div id="selbar" role="region" aria-label="Selected lines" hidden></div><div id="toast" role="status"></div>
+<script src="mfdata.js?v=7"></script>
+<script src="metafields.js?v=7"></script>
+<script src="core.js?v=7"></script>
+<script>
+/* Products: the scoring rules. The skill wedoart-seo-native cuts this block out of index.html to score a draft in node: keep the lines that define STOP and cm as they are. */
+(function(){
+const STOP=new Set('a an and the of for to in on with by from at or is are your our you best new pack ml g gr mg kg oz'.split(' '));
+const CLAIM=/\b(treat|treats|treatment|cure|cures|heal|heals|healing|prevent|prevents|detox|clinical|clinically|anti-inflammatory|hypoallergenic|repair|repairs|disease|infection|eczema|psoriasis|acne|cancer|diabetes)\b/i;
+const NEG=/\b(we don't know|we do not know|cannot find|can't find|not available|unknown|no information)\b/i;
+const LF=SEO.LOC.map(l=>'l_'+l.slice(0,2)+':metafield(namespace:"faqs",key:"settings_'+l+'"){id}').join(' ');
+const FIELDS=`id handle title vendor tags updatedAt descriptionHtml seo{title description} variants(first:1){nodes{barcode sku}}
+ media(first:20){nodes{alt mediaContentType ... on MediaImage{image{url}}}} f1:metafield(namespace:"faqs",key:"settings"){value} f2:metafield(namespace:"faqs",key:"settings_en"){value}
+ productType totalInventory category{id fullName} metafields(first:40,namespace:"shopify"){nodes{key value}} pw:metafield(namespace:"shopify--discovery--product_recommendation",key:"complementary_products"){value} ix:metafield(namespace:"custom",key:"isIndex"){value} fo:metafield(namespace:"custom",key:"isFollow"){value} `+LF;
+const Q=`query($c:String){products(first:25,after:$c,query:"status:active"){pageInfo{hasNextPage endCursor}nodes{${FIELDS}}}}`;
+const words=t=>(t.match(/[\p{L}\p{N}'’-]+/gu)||[]);
+const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const sentsOf=h=>strip(h.replace(/\b(Dr|Mr|Mrs|Ms|St|vs)\./g,'$1').replace(/<\/(li|p|h[1-6]|div|tr)>/gi,'. ')).split(/(?<=[.!?])\s+/).map(x=>x.replace(/^[.\s]+/,'')).filter(x=>x&&!/^[.!?:;\s]+$/.test(x));
+function kwOf(p){const hk=(()=>{const w=p.handle.split('-').filter(x=>x&&!STOP.has(x)&&!/^\d+$/.test(x));return w.slice(0,3).join(' ')||p.handle.replace(/-/g,' ')})();
+ try{const txt=strip(p.descriptionHtml||'').toLowerCase();const tk=(p.title||'').split(',')[0].toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(x=>x&&!STOP.has(x)&&!/^\d+$/.test(x)&&!/^\d/.test(x));
+  const cands=[];for(let n=3;n>=2;n--)for(let i=0;i+n<=tk.length;i++)cands.push(tk.slice(i,i+n).join(' '));
+  let best=null,bo=0;cands.forEach(c=>{const o=txt.split(c).length-1;if(o>bo||(o===bo&&best&&o>0&&c.split(' ').length>best.split(' ').length)){bo=o;best=c}});
+  const ho=hk?txt.split(hk).length-1:0;if(best&&bo>=2&&bo>ho)return best}catch(e){}
+ return hk}
+function score(p,live){
+ const kw=kwOf(p).toLowerCase(),kwn=kw.split(' ').length;const html=p.descriptionHtml||'',txt=strip(html),low=txt.toLowerCase();
+ const wc=words(txt).length,occ=kw?low.split(kw).length-1:0,dens=wc?occ*kwn/wc*100:0;
+ const sents=sentsOf(html),firstP=strip((html.match(/<p[^>]*>([\s\S]*?)<\/p>/i)||[,''])[1]).toLowerCase();
+ const first=firstP.split(/(?<=[.!?])\s+/)[0]||'';
+ const heads=[...html.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi)].map(m=>strip(m[1]).toLowerCase());
+ const links=[...html.matchAll(/href="([^"]+)"/gi)].map(m=>m[1]);
+ const internal=[...new Set(links.filter(l=>/^\/products\//.test(l)||/wedoart-il\.com\/products\//.test(l)).map(l=>l.split('/products/')[1].split(/[?#]/)[0]))];
+ const external=links.filter(l=>/^https?:\/\//.test(l)&&!/wedoart-il\.com/.test(l));
+ let faq1=null,faq2=null;try{faq1=JSON.parse(p.f1.value)}catch(e){}try{faq2=JSON.parse(p.f2.value)}catch(e){}
+ const qs=(faq2&&faq2.questions)||(faq1&&faq1.questions)||[];
+ const imgs=p.media.nodes.filter(m=>m.image),alts=imgs.map(m=>(m.alt||'').trim());
+ const valts=p.media.nodes.filter(m=>m.mediaContentType==='VIDEO').map(m=>(m.alt||'').trim());
+ const md=(p.seo&&p.seo.description)||'',mt=(p.seo&&p.seo.title)||p.title;const hw=p.handle.split('-');
+ const needsInci=/ingredient/i.test(txt)||p.tags.some(t=>/^(type:(vitamins|supplements|cream|serum|shampoo|lotion))/.test(t));
+ const hasInci=heads.some(h=>/ingredient/.test(h))&&/<li/i.test(html);
+ const C=[ // [name, weight, pass]
+ ['Description 300-500 words',3,wc>=300&&wc<=500],['Keyword in first sentence',3,first.includes(kw)],['Keyword in a heading',3,heads.some(h=>h.includes(kw))],
+ ['Keyword density 1-1.5%',3,dens>=1&&dens<=1.5],['Keyword in product title',3,p.title.toLowerCase().includes(kw)],['Meta description 150-160 chars',3,md.length>=150&&md.length<=160],
+ ['Handle 2-5 words, 43 chars max, has keyword',3,p.handle.length<=43&&hw.length>=2&&hw.length<=5&&kw.split(' ').some(k=>hw.includes(k))],
+ ['Exactly 5 FAQs',3,qs.length===5],['Ingredients (INCI) heading + bullet list',3,!needsInci||hasInci],['No medical-sounding wording',3,!CLAIM.test(txt)],
+ ['No negative or uncertain sentences',3,!NEG.test(txt)],['Internal links point to active products',3,internal.every(h=>live.has(h))],['Product has images',3,imgs.length>0],
+ ['Sentences under 20 words',2,sents.every(s=>words(s).length<20)],['Real H2/H3 headings',2,heads.length>0],['2+ internal product links',2,internal.length>=2],
+ ['A neutral external link',2,external.length>=1],['Meta title 60 chars max, keyword early',2,mt.length<=60&&kw.split(' ').some(k=>{const i=mt.toLowerCase().indexOf(k);return i>=0&&i<=30})],
+ ['Keyword in meta description',2,md.toLowerCase().includes(kw)],['No stop words in handle',2,!hw.some(w=>STOP.has(w))],['Keyword in an FAQ answer',2,qs.some(q=>(q.answer||'').toLowerCase().includes(kw))],
+ ['FAQ keys settings and settings_en match',2,!!faq1&&!!faq2&&JSON.stringify(faq1.questions)===JSON.stringify(faq2.questions)],['No empty FAQ text',2,qs.every(q=>q.question&&q.answer)],
+ ['Every image has alt text',2,alts.every(a=>a)],['Every video has alt text',2,valts.every(a=>a)],['5-10 meaningful tags',2,p.tags.filter(t=>!/^collection:/.test(t)).length>=5&&p.tags.filter(t=>!/^collection:/.test(t)).length<=10],['No claim-word tags',2,!p.tags.some(t=>CLAIM.test(t))],
+ ['No self-link',1,!internal.includes(p.handle)],['FAQ answerHTML present',1,qs.every(q=>q.answerHTML)],['Meta title differs from meta description',1,mt!==md],
+ ['Alt texts unique and 125 chars max',1,new Set(alts).size===alts.length&&alts.every(a=>a.length<=125)],['Tags use prefix convention',1,p.tags.every(t=>/:|^\d+$/.test(t))]];
+ const cm=CLAIM.exec(txt),ng=NEG.exec(txt),ctx=m=>'"'+txt.slice(Math.max(0,m.index-40),m.index+m[0].length+40).trim()+'"';
+ const longS=sents.filter(s=>words(s).length>=20),dead=internal.filter(h=>!live.has(h));
+ const info={'Description 300-500 words':wc+' words','Keyword in first sentence':'The keyword "'+kw+'" is missing from: "'+first.slice(0,110)+'"','Keyword in a heading':'No H2 or H3 contains "'+kw+'"',
+  'Keyword density 1-1.5%':dens.toFixed(2)+'% ('+occ+' uses of "'+kw+'" in '+wc+' words)','Keyword in product title':'The title lacks "'+kw+'"','Meta description 150-160 chars':md.length+' characters',
+  'Handle 2-5 words, 43 chars max, has keyword':p.handle.length+' characters, '+hw.length+' words','Exactly 5 FAQs':qs.length+' FAQs','No medical-sounding wording':cm?'The word "'+cm[0]+'" in '+ctx(cm):'',
+  'No negative or uncertain sentences':ng?'The phrase "'+ng[0]+'" in '+ctx(ng):'','Internal links point to active products':dead.length?'Dead links: '+dead.join(', '):'',
+  'Sentences under 20 words':longS.length+' long, first: "'+(longS[0]||'').slice(0,140)+'"','2+ internal product links':internal.length+' links','Meta title 60 chars max, keyword early':mt.length+' characters: "'+mt+'"',
+  'Keyword in meta description':'The meta description lacks "'+kw+'"','No stop words in handle':'Stop words: '+hw.filter(w=>STOP.has(w)).join(', '),'Keyword in an FAQ answer':'No FAQ answer contains "'+kw+'"',
+  'Every image has alt text':alts.filter(a=>!a).length+' images without alt text','Every video has alt text':valts.filter(a=>!a).length+' product video'+(valts.filter(a=>!a).length===1?'':'s')+' without alt text','5-10 meaningful tags':p.tags.filter(t=>!/^collection:/.test(t)).length+' tags (collection: tags are not counted)','No claim-word tags':'Tags: '+p.tags.filter(t=>CLAIM.test(t)).join(', ')};
+ let tot=0,got=0;const fails=[];C.forEach(([n,w,ok])=>{tot+=w;if(ok)got+=w;else fails.push([n,w,info[n]||''])});SEO.CKP=C.map(c=>[c[0],c[1]]);
+ fails.sort((a,b)=>b[1]-a[1]);return{score:Math.round(got/tot*100),fails,got,tot,kw,occ,wc,dens,longs:longS.slice(0,6).map(s=>s.slice(0,240)),lk:internal,
+  m:{wc,dens:+dens.toFixed(2),ml:md.length,tl:mt.length,hl:p.handle.length,fq:qs.length,im:imgs.length,na:alts.filter(a=>!a).length,vd:valts.length,il:internal.length,el:external.length,tg:p.tags.filter(t=>!/^collection:/.test(t)).length,ls:sents.reduce((a,x)=>Math.max(a,words(x).length),0),hd:heads.length,al:alts.reduce((a,x)=>Math.max(a,x.length),0)}}
+}
+try{score({handle:'a-b',title:'',tags:[],descriptionHtml:'',media:{nodes:[]}},{has:()=>true})}catch(e){}
+SEO.CK.p=SEO.CKP;
+const HAIR=/\b(shampoo|conditioner|hair|hairspray|scalp|curls?|leave-in|dandruff)\b/i;
+const NOTHAIR=/textile|laundry|carpet|fabric|hair remov|depilat|face and scalp|shaving|beard/i;
+function compact(r){const p=r.p,v=p.variants&&p.variants.nodes[0],has=p.tags.includes('collection:hair-care');
+ const looks=(HAIR.test(p.title)||p.tags.some(t=>/^hair-type:|^type:(shampoo|conditioner|hair)/i.test(t)))&&!NOTHAIR.test(p.title);
+ return{t:'p',id:p.id,handle:p.handle,title:p.title,vendor:p.vendor||'',m:r.m,lk:r.lk,upd:p.updatedAt,img:((p.media.nodes.find(x=>x.image&&x.image.url)||{}).image||{}).url,barcode:(v&&(v.barcode||v.sku))||'',score:r.score,fails:r.fails,kw:r.kw,occ:r.occ,wc:r.wc,dens:+r.dens.toFixed(2),tags:p.tags,vid:p.media.nodes.filter(m=>m.mediaContentType==='VIDEO'||m.mediaContentType==='EXTERNAL_VIDEO').length||undefined,
+  loc:'l_he' in p?SEO.LOC.filter(l=>!p['l_'+l.slice(0,2)]):undefined,hair:looks&&!has?'missing':has&&!looks?'extra':'',longs:r.fails.some(f=>f[0]==='Sentences under 20 words')?r.longs:undefined,
+  base:[r.got,r.tot,r.fails],mf:p.metafields?MF.saved(p):undefined,cat:p.category?String(p.category.id).split('/').pop():'',catn:p.category?p.category.fullName:'',pts:p.metafields?MF.check(p):undefined,
+  qty:p.totalInventory,ptype:p.productType||'',pw:p.metafields?(()=>{try{return JSON.parse(p.pw.value)}catch(e){return[]}})():undefined}}
+/* the metafield checks: they need the stock of all products and the points marked "It is correct" */
+const MCK=[['Metafields agree with the page',3],['Metafields filled from the page',2],['"Pairs well with" products in stock',1],['Google may show the page',3]];
+SEO.CK.p=(SEO.CK.p||[]).concat(MCK);
+function finish(items){const all=items||A.p,byId=new Map(A.p.map(x=>[x.id,x])),vc=new Map();(items||[]).forEach(x=>byId.set(x.id,x));
+ byId.forEach(x=>{if(x.qty>0){const k=MF.vkey(x.vendor);vc.set(k,(vc.get(k)||0)+1)}});
+ all.forEach(it=>{if(!it.base||!it.mf)return;const ok=new Set(okPts(it.handle)),pt=(it.pts||[]).filter(x=>x.kind!=='pairs'&&!ok.has(x.id)),pr=MF.pairs(it,byId,vc);it.pair=pr&&!ok.has(pr.id)?pr:null;
+  let [got,tot,f]=it.base;const fails=f.slice(),put=(i,l)=>{const [n,w]=MCK[i];tot+=w;if(l.length)fails.push([n,w,l.map(x=>x.field+': '+x.say).join('; ')]);else got+=w};
+  put(0,pt.filter(x=>x.kind==='wrong'));put(1,pt.filter(x=>x.kind==='empty'));put(2,it.pair?[it.pair]:[]);put(3,pt.filter(x=>x.kind==='index'));
+  fails.sort((a,b)=>b[1]-a[1]);it.fails=fails;it.score=fails.length?Math.min(99,Math.round(got/tot*100)):100});return all}
+SEO.finish=finish;
+SEO.one.p=async it=>{const d=it.id?await SEO.gql('query($id:ID!){product(id:$id){'+FIELDS+'}}',{id:it.id}):await SEO.gql('query($h:String!){product:productByIdentifier(identifier:{handle:$h}){'+FIELDS+'}}',{h:it.handle});
+ const p=d.product;if(!p)throw new Error('Product not found');const live=window.__live||(SEO.A.full.p?new Set(SEO.A.p.map(x=>x.handle)):{has:()=>true});const r={p,...score(p,live)};
+ const n=compact(r);finish([n]);return n};
+window.__score=score;window.__sents=sentsOf;window.__words=words;SEO.P={score,FIELDS,gql:SEO.gql,compact};
+/* full scan: say(text, done, total) shows the progress */
+SEO.scan.p=async(say,total)=>{const t0=new Date().toISOString(),all=[];let c=null,more=true;
+ while(more){const d=await SEO.gqlR(Q,{c},say);all.push(...d.products.nodes);more=d.products.pageInfo.hasNextPage;c=d.products.pageInfo.endCursor;say(null,all.length,total)}
+ const live=new Set(all.map(p=>p.handle));window.__live=live;const items=all.map(p=>compact({p,...score(p,live)}));finish(items);SEO.set('p',items,items.length,t0)};
+/* scan of the products that changed after the last scan. Returns the number of products read again. */
+SEO.scan.changed=async say=>{const iso=A.iso.p,t0=new Date().toISOString(),hs=[],q="status:active updated_at:>='"+iso+"'";
+ const cn=(await SEO.gqlR('query($q:String!){productsCount(query:$q){count}}',{q},say)).productsCount.count,tot=A.p.length||1;
+ let c=null,more=true;
+ while(more){const d=await SEO.gqlR('query($c:String){products(first:250,after:$c,query:"status:active"){pageInfo{hasNextPage endCursor}nodes{id handle totalInventory}}}',{c},say);hs.push(...d.products.nodes);more=d.products.pageInfo.hasNextPage;c=d.products.pageInfo.endCursor;say('Reading the product list',hs.length,tot)}
+ const live=new Set(hs.map(x=>x.handle)),qty=new Map(hs.map(x=>[x.id,x.totalInventory]));window.__live=live;const fresh=new Map();
+ c=null;more=cn>0;const QC=`query($c:String,$q:String!){products(first:25,after:$c,query:$q){pageInfo{hasNextPage endCursor}nodes{${FIELDS}}}}`;
+ while(more){const d=await SEO.gqlR(QC,{c,q},say);d.products.nodes.forEach(p=>fresh.set(p.handle,compact({p,...score(p,live)})));more=d.products.pageInfo.hasNextPage;c=d.products.pageInfo.endCursor;say('Scanning changed products',fresh.size,Math.max(cn,fresh.size))}
+ const keep=A.p.filter(x=>live.has(x.handle)&&!fresh.has(x.handle)),have=new Set(keep.map(x=>x.handle)),DL='Internal links point to active products';
+ /* new products, and products whose links now open or do not open a page */
+ const todo=[...hs.filter(h=>!have.has(h.handle)&&!fresh.has(h.handle)).map(h=>h.id),...keep.filter(x=>x.lk?x.lk.some(h=>!live.has(h))!==x.fails.some(f=>f[0]===DL):x.fails.some(f=>f[0]===DL)).map(x=>x.id)];
+ for(let i=0;i<todo.length;i+=25){const d=await SEO.gqlR(`query($i:[ID!]!){nodes(ids:$i){... on Product{${FIELDS}}}}`,{i:todo.slice(i,i+25)},say);d.nodes.filter(Boolean).forEach(p=>fresh.set(p.handle,compact({p,...score(p,live)})));say('Checking new products and links',Math.min(i+25,todo.length),todo.length)}
+ const items=keep.filter(x=>!fresh.has(x.handle)).concat([...fresh.values()]);items.forEach(x=>{if(qty.has(x.id))x.qty=qty.get(x.id)});finish(items);SEO.set('p',items,hs.length,t0);return fresh.size};
+})();
+</script>
+<script>
+/* Collections: the scoring rules. */
+(function(){
+const STOP=new Set('a an and the of for to in on with by from at or is are your our you best new'.split(' '));
+const CLAIM=/\b(treat|treats|treatment|cure|cures|heal|heals|healing|prevent|prevents|detox|clinical|clinically|anti-inflammatory|hypoallergenic|repair|repairs|disease|infection|eczema|psoriasis|acne|cancer|diabetes)\b/i;
+const NEG=/\b(we don't know|we do not know|cannot find|can't find|not available|unknown|no information)\b/i;
+const LF=SEO.LOC.map(l=>'l_'+l.slice(0,2)+':metafield(namespace:"faqs",key:"settings_'+l+'"){id}').join(' ');
+const FIELDS=`id handle title updatedAt image{url} descriptionHtml seo{title description}
+ ac:metafield(namespace:"avadaSEO",key:"after_content"){value} f1:metafield(namespace:"faqs",key:"settings"){value} f2:metafield(namespace:"faqs",key:"settings_en"){value} `+LF;
+const Q=`query($c:String){collections(first:40,after:$c){pageInfo{hasNextPage endCursor}nodes{${FIELDS}}}}`;
+const words=t=>(t.match(/[\p{L}\p{N}'’-]+/gu)||[]);
+const strip=h=>(h||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const sentsOf=h=>strip(h.replace(/\b(Dr|Mr|Mrs|Ms|St|vs)\./g,'$1').replace(/<\/(li|p|h[1-6]|div|tr)>/gi,'. ')).split(/(?<=[.!?])\s+/).map(x=>x.replace(/^[.\s]+/,'')).filter(x=>x&&!/^[.!?:;\s]+$/.test(x));
+const HIDDEN=new Set(['recommended-products-seguno','medicines-hidden-not-for-sale']);
+const KWC={'doctor-or-skincare-collection':'doctor or skincare','best-selling-products-top-collection':'best selling products','baraka-baraka':'baraka','osem-osem':'osem','hlavin-hlavin':'hlavin','new-arrivals':'new arrivals','new-arrivals-1':'new arrivals','herbs-of-kedem-skincare':'kedem skincare','sea-life-shampoo':'life shampoo','stylish-kitchen-essentials':'pantry staples'};
+const NAMEW={'herbs-of-kedem-skincare':['of']};
+function kwOf(c){if(KWC[c.handle])return KWC[c.handle];const w=c.handle.split('-').filter(x=>x&&!STOP.has(x));return w.slice(0,3).join(' ')||c.handle.replace(/-/g,' ')}
+function score(c){
+ const kw=kwOf(c).toLowerCase(),kwn=kw.split(' ').length;const ac=c.ac&&c.ac.value||'';const html=(c.descriptionHtml||'')+' '+ac;
+ const txt=strip(html),low=txt.toLowerCase(),wc=words(txt).length,acw=words(strip(ac)).length;
+ const occ=kw?low.split(kw).length-1:0,dens=wc?occ*kwn/wc*100:0;
+ const sents=sentsOf(html);const first=(sents[0]||'').toLowerCase();
+ const heads=[...html.matchAll(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map(m=>strip(m[1]).toLowerCase());
+ let f1=null,f2=null;try{f1=JSON.parse(c.f1.value)}catch(e){}try{f2=JSON.parse(c.f2.value)}catch(e){}
+ const qs=(f2&&f2.questions)||(f1&&f1.questions)||[];const md=(c.seo&&c.seo.description)||'',mt=(c.seo&&c.seo.title)||c.title;const hw=c.handle.split('-');
+ const pos=mt.toLowerCase().indexOf(kw.split(' ')[0]);const nameW=new Set([...kw.split(' '),...(NAMEW[c.handle]||[])]);
+ const C=[
+ ['Page text 300+ words',3,wc>=300],['After-content 50+ words',3,acw>=50],['Keyword in first sentence',3,first.includes(kw)],['Keyword in a heading',3,heads.some(h=>h.includes(kw))],
+ ['Keyword density 1-1.5%',3,dens>=1&&dens<=1.5],['Keyword in collection title',3,(()=>{const tw=c.title.toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu,' ').split(/\s+/);return kw.split(' ').every(k=>tw.includes(k))})()],['Meta description 150-160 chars',3,md.length>=150&&md.length<=160],
+ ['Handle 43 chars max, has keyword',3,c.handle.length<=43&&kw.split(' ').some(k=>hw.includes(k))],['Exactly 5 FAQs',3,qs.length===5],['No medical-sounding wording',3,!CLAIM.test(txt)],['No negative or uncertain sentences',3,!NEG.test(txt)],
+ ['Sentences under 20 words',2,sents.every(s=>words(s).length<20)],['Real headings',2,heads.length>0],['Meta title 60 chars max, keyword early',2,mt.length<=60&&pos>=0&&pos<=30],
+ ['Keyword in meta description',2,md.toLowerCase().includes(kw)],['No stop words in handle',2,!hw.some(w=>STOP.has(w)&&!nameW.has(w))],['Keyword in an FAQ answer',2,qs.some(q=>(q.answer||'').toLowerCase().includes(kw))],
+ ['FAQ keys settings and settings_en match',2,!!f1&&!!f2&&JSON.stringify(f1.questions)===JSON.stringify(f2.questions)],['No empty FAQ text',2,qs.every(q=>q.question&&q.answer)],
+ ['Meta title differs from meta description',1,mt!==md],['FAQ answerHTML present',1,qs.every(q=>q.answerHTML)]];
+ const cm=CLAIM.exec(txt),longS=sents.filter(s=>words(s).length>=20);
+ const info={'Page text 300+ words':wc+' words','After-content 50+ words':acw+' words','Keyword in first sentence':'The keyword "'+kw+'" is missing from: "'+(sents[0]||'').slice(0,110)+'"','Keyword in a heading':'No heading contains "'+kw+'"',
+  'Keyword density 1-1.5%':dens.toFixed(2)+'% ('+occ+' uses of "'+kw+'" in '+wc+' words)','Keyword in collection title':'The title lacks "'+kw+'"','Meta description 150-160 chars':md.length+' characters','Handle 43 chars max, has keyword':c.handle.length+' characters',
+  'Exactly 5 FAQs':qs.length+' FAQs','No medical-sounding wording':cm?'The word "'+cm[0]+'" in "'+txt.slice(Math.max(0,cm.index-40),cm.index+cm[0].length+40).trim()+'"':'','Sentences under 20 words':longS.length+' long, first: "'+(longS[0]||'').slice(0,140)+'"',
+  'Meta title 60 chars max, keyword early':mt.length+' characters: "'+mt+'"','Keyword in meta description':'The meta description lacks "'+kw+'"','No stop words in handle':'Stop words: '+hw.filter(w=>STOP.has(w)&&!nameW.has(w)).join(', '),'Keyword in an FAQ answer':'No FAQ answer contains "'+kw+'"'};
+ let tot=0,got=0;const fails=[];C.forEach(([n,w,ok])=>{tot+=w;if(ok)got+=w;else fails.push([n,w,info[n]||''])});fails.sort((a,b)=>b[1]-a[1]);SEO.CK.c=C.map(x=>[x[0],x[1]]);
+ return{t:'c',id:c.id,handle:c.handle,title:c.title,score:Math.round(got/tot*100),kw,fails,upd:c.updatedAt,img:c.image&&c.image.url||undefined,
+  m:{wc,acw,dens:+dens.toFixed(2),ml:md.length,tl:mt.length,hl:c.handle.length,fq:qs.length,ls:sents.reduce((a,x)=>Math.max(a,words(x).length),0),hd:heads.length},loc:'l_he' in c?SEO.LOC.filter(l=>!c['l_'+l.slice(0,2)]):undefined}
+}
+try{score({handle:'a-b',title:''})}catch(e){}
+SEO.one.c=async it=>{const d=it.id?await SEO.gql('query($id:ID!){collection(id:$id){'+FIELDS+'}}',{id:it.id}):await SEO.gql('query($h:String!){collection:collectionByIdentifier(identifier:{handle:$h}){'+FIELDS+'}}',{h:it.handle});
+ if(!d.collection)throw new Error('Collection not found');return score(d.collection)};
+SEO.scan.c=async(say,total)=>{const all=[];let c=null,more=true,raw=0;
+ while(more){const d=await SEO.gqlR(Q,{c},say);raw+=d.collections.nodes.length;all.push(...d.collections.nodes.filter(n=>!HIDDEN.has(n.handle)));more=d.collections.pageInfo.hasNextPage;c=d.collections.pageInfo.endCursor;say(null,all.length,total)}
+ SEO.set('c',all.map(score),raw)};
+})();
+</script>
+<script>
+/* Blog posts: the scoring rules. */
+(function(){
+const BSTOP=new Set('a an and the of for to in on with by from at or is are your our you best new how what why when who this that guide'.split(' '));
+const BCLAIM=/\b(treat|treats|treatment|cure|cures|heal|heals|healing|prevent|prevents|detox|clinical|clinically|anti-inflammatory|hypoallergenic|repair|repairs|disease|infection|eczema|psoriasis|acne|cancer|diabetes|dermatitis)\b/i;
+const BNEG=/\b(we don't know|we do not know|cannot find|can't find|not available|unknown|no information)\b/i;
+const BPRICE=/(?:[$€£₪]\s?\d)|(?:\b\d+(?:[.,]\d+)?\s?(?:USD|ILS|NIS|EUR|dollars?|shekels?)\b)/i;
+const bwords=t=>(t.match(/[\p{L}\p{N}'’-]+/gu)||[]);
+const bstrip=h=>(h||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const bsents=h=>bstrip((h||'').replace(/\b(Dr|Mr|Mrs|Ms|St|vs)\./g,'$1').replace(/<\/(li|p|h[1-6]|div|tr)>/gi,'. ')).split(/(?<=[.!?])\s+/).map(x=>x.replace(/^[.\s]+/,'')).filter(x=>x&&!/^[.!?:;\s]+$/.test(x));
+function bKw(a){const hk=(()=>{const w=a.handle.split('-').filter(x=>x&&!BSTOP.has(x)&&!/^\d+$/.test(x));return w.slice(0,3).join(' ')||a.handle.replace(/-/g,' ')})();
+ try{const txt=bstrip(a.body||'').toLowerCase();const tk=(a.title||'').split(/[:|,–—]/)[0].toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(x=>x&&!BSTOP.has(x)&&!/^\d/.test(x));
+  const cands=[];for(let n=3;n>=2;n--)for(let i=0;i+n<=tk.length;i++)cands.push(tk.slice(i,i+n).join(' '));
+  let best=null,bo=0;cands.forEach(c=>{const o=txt.split(c).length-1;if(o>bo||(o===bo&&best&&o>0&&c.split(' ').length>best.split(' ').length)){bo=o;best=c}});
+  const ho=hk?txt.split(hk).length-1:0;if(best&&bo>=2&&bo>ho)return best}catch(e){}
+ return hk}
+function blogScore(a,live){
+ const kw=bKw(a).toLowerCase(),kwn=kw.split(' ').length;const html=a.body||'',txt=bstrip(html),low=txt.toLowerCase();
+ const wc=bwords(txt).length,occ=kw?low.split(kw).length-1:0,dens=wc?occ*kwn/wc*100:0;
+ const sents=bsents(html),firstP=bstrip((html.match(/<p[^>]*>([\s\S]*?)<\/p>/i)||[,''])[1]).toLowerCase();
+ const first=firstP.split(/(?<=[.!?])\s+/)[0]||'';
+ const heads=[...html.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi)].map(m=>bstrip(m[1]).toLowerCase());
+ const links=[...html.matchAll(/href="([^"]+)"/gi)].map(m=>m[1]);
+ const internal=[...new Set(links.filter(l=>/^(https?:\/\/(www\.)?wedoart-il\.com)?\/(\w\w\/)?products\//.test(l)).map(l=>l.split('/products/')[1].split(/[?#]/)[0]))];
+ const external=links.filter(l=>/^https?:\/\//.test(l)&&!/wedoart-il\.com/.test(l));
+ const md=(a.seo&&a.seo.description)||'',mt=(a.seo&&a.seo.title)||a.title;const hw=a.handle.split('-');
+ const alt=((a.image&&a.image.altText)||'').trim();const hasImg=!!(a.image&&a.image.url);
+ const C=[
+ ['Article is 600+ words',3,wc>=600],['Keyword in the title',3,(a.title||'').toLowerCase().includes(kw)],['Keyword in first sentence',3,first.includes(kw)],['Keyword in an H2/H3',3,heads.some(h=>h.includes(kw))],
+ ['Keyword density 1-1.5%',3,dens>=1&&dens<=1.5],['Meta description 150-160 chars',3,md.length>=150&&md.length<=160],['Handle in English, 2-5 words, 43 chars max',3,/^[a-z0-9-]+$/.test(a.handle)&&a.handle.length<=43&&hw.length>=2&&hw.length<=5],
+ ['Featured image set',3,hasImg],['Featured image has alt text',3,!!alt],['Internal links point to active products',3,internal.every(h=>live.has(h))],
+ ['No medical-sounding wording',3,!BCLAIM.test(txt)],['No negative or uncertain sentences',3,!BNEG.test(txt)],['No prices in the post',3,!BPRICE.test(txt)],
+ ['2+ internal product links',2,internal.length>=2],['A neutral external link',2,external.length>=1],['3+ H2/H3 headings',2,heads.length>=3],
+ ['Meta title 60 chars max, keyword early',2,mt.length<=60&&kw.split(' ').some(k=>{const i=mt.toLowerCase().indexOf(k);return i>=0&&i<=30})],['Keyword in meta description',2,md.toLowerCase().includes(kw)],
+ ['No stop words in handle',2,!hw.some(w=>BSTOP.has(w)&&['a','an','and','the','of','for','to','in','on','with','by','from','at','or','is','are','your','our','you'].includes(w))],['1+ tags',2,(a.tags||[]).length>=1],
+ ['Sentences under 20 words',1,sents.every(s=>bwords(s).length<20)],['Meta title differs from meta description',1,mt!==md],['Alt text 125 chars max',1,alt.length<=125]];
+ const cm=BCLAIM.exec(txt),pr=BPRICE.exec(txt),longS=sents.filter(s=>bwords(s).length>=20),dead=internal.filter(h=>!live.has(h));
+ const info={'Article is 600+ words':wc+' words','Keyword in the title':'The title lacks "'+kw+'"','Keyword in first sentence':'The keyword "'+kw+'" is missing from: "'+first.slice(0,110)+'"','Keyword in an H2/H3':'No H2 or H3 contains "'+kw+'"',
+  'Keyword density 1-1.5%':dens.toFixed(2)+'% ('+occ+' uses of "'+kw+'" in '+wc+' words)','Meta description 150-160 chars':md.length+' characters','Handle in English, 2-5 words, 43 chars max':a.handle.length+' characters, '+hw.length+' words',
+  'Internal links point to active products':dead.length?'Dead links: '+dead.join(', '):'','No medical-sounding wording':cm?'The word "'+cm[0]+'" in "'+txt.slice(Math.max(0,cm.index-40),cm.index+cm[0].length+40).trim()+'"':'',
+  'No prices in the post':pr?'Found "'+txt.slice(Math.max(0,pr.index-20),pr.index+pr[0].length+20).trim()+'"':'','2+ internal product links':internal.length+' links','3+ H2/H3 headings':heads.length+' headings',
+  'Meta title 60 chars max, keyword early':mt.length+' characters: "'+mt+'"','Keyword in meta description':'The meta description lacks "'+kw+'"','Sentences under 20 words':longS.length+' long, first: "'+(longS[0]||'').slice(0,140)+'"','Alt text 125 chars max':alt.length+' characters'};
+ let tot=0,got=0;const fails=[];C.forEach(([n,w,ok])=>{tot+=w;if(ok)got+=w;else fails.push([n,w,info[n]||''])});fails.sort((x,y)=>y[1]-x[1]);SEO.CK.b=C.map(x=>[x[0],x[1]]);
+ return{score:Math.round(got/tot*100),fails,kw,wc,m:{wc,dens:+dens.toFixed(2),ml:md.length,tl:mt.length,hl:a.handle.length,il:internal.length,el:external.length,hd:heads.length,tg:(a.tags||[]).length,ls:sents.reduce((x,y)=>Math.max(x,bwords(y).length),0),al:alt.length}}}
+try{blogScore({handle:'a-b',title:'',body:''},{has:()=>true})}catch(e){}
+
+const AF='id handle title isPublished updatedAt tags body image{url altText} blog{handle} mt:metafield(namespace:"global",key:"title_tag"){value} md:metafield(namespace:"global",key:"description_tag"){value}';
+const Q=`query($c:String){articles(first:40,after:$c){pageInfo{hasNextPage endCursor}nodes{${AF}}}}`;
+function item(a,live){const r=blogScore({handle:a.handle,title:a.title,tags:a.tags,body:a.body,image:a.image,seo:{title:a.mt&&a.mt.value||'',description:a.md&&a.md.value||''}},live);
+ return{t:'b',id:a.id,handle:a.handle,title:a.title,blog:a.blog&&a.blog.handle,status:a.isPublished?'Visible':'Hidden',score:r.score,kw:r.kw,wc:r.wc,fails:r.fails,m:r.m,upd:a.updatedAt,img:a.image&&a.image.url||undefined}}
+SEO.one.b=async it=>{let a;if(it.id){a=(await SEO.gql('query($id:ID!){article(id:$id){'+AF+'}}',{id:it.id})).article}else{a=(await SEO.gql('query($q:String!){articles(first:1,query:$q){nodes{'+AF+'}}}',{q:'handle:'+it.handle})).articles.nodes[0]}
+ if(!a)throw new Error('Article not found');const live=window.__live||(SEO.A.full.p?new Set(SEO.A.p.map(x=>x.handle)):{has:()=>true});return item(a,live)};
+SEO.scan.b=async(say,total)=>{const all=[];let c=null,more=true;const live=window.__live||new Set(SEO.A.p.map(x=>x.handle));
+ while(more){const d=await SEO.gqlR(Q,{c},say);all.push(...d.articles.nodes);more=d.articles.pageInfo.hasNextPage;c=d.articles.pageInfo.endCursor;say(null,all.length,total)}
+ SEO.set('b',all.map(a=>item(a,live)))};
+})();
+</script>
+<script src="fixes.js?v=7"></script>
+<script src="ui.js?v=7"></script>
+</body></html>
