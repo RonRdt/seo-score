@@ -2,7 +2,18 @@
 
 SEO Score app for wedoart-il.com (GitHub Pages).
 
-## Turn on the Rescan products button (one time)
+## Version 7 (December 29, 2026)
+
+- New screen: 2 scan buttons, 4 tabs (Products, Collections, Blogs, Statistics), and one tile for each group of checks. A tile opens the checks of its group, each with "Show" and "Fix all".
+- New group "Metafields" with 4 checks: "Metafields agree with the page" (critical), "Metafields filled from the page" (major), "Pairs well with" products in stock (minor), "Google may show the page" (critical).
+- An empty metafield counts only when the product page itself gives the value. "It is correct" takes one point off one product. Fields that the page can fill, but that are a matter of choice, are in an optional list and do not count.
+- Every fix shows the change first and saves only on "Save to the store". Metafield changes have an "Undo".
+- "Scan changed only" has no limit for the number of changed products.
+- Files: `index.html` (scoring of the texts), `metafields.js` (metafield rules), `mfdata.js` (names of the metafield values and the fields of each category), `core.js` (scans and saved data), `fixes.js` (fixes), `ui.js` and `app.css` (screen).
+- `mfdata.js` is a copy of the store's list of values. When a new value or category is added in the store, this file needs an update.
+- To return to version 6: open the link "Open the old version (6)" in Statistics, or put `v6/index.html` back as `index.html` (with `icon.svg` in place of `../icon.svg`).
+
+## Turn on the Rescan products button (one time, done)
 
 On your computer, in a terminal:
 
