@@ -45,7 +45,7 @@ function rows(t){const s=S[t],q=s.q.trim().toLowerCase(),v=viewOf(t),dm=diffMap(
   const x=g(a),y=g(b),c=typeof x==='number'?x-y:String(x).localeCompare(String(y));return(s.asc?c:-c)||String(a.handle).localeCompare(String(b.handle))})}
 /* ---- header ---- */
 function head(){const st=A.stamp,v=T.filter(t=>st[t]);const same=v.length===3&&(()=>{const x=T.map(t=>Date.parse(A.iso[t]||0));return Math.max(...x)-Math.min(...x)<20*6e4})();
- $('last').textContent=BUSY?'':!v.length?'No scan saved yet':'Last scan: '+(same||v.length===1?st.b||st[v[0]]:v.map(t=>W[t]+'s '+st[t]).join(' · '));
+ $('last').textContent=BUSY?'':!v.length?'No scan saved yet':'Last scan: '+(same||v.length===1||v.every(t=>st[t]===st[v[0]])?st.b||st[v[0]]:v.map(t=>W[t]+'s '+st[t]).join(' · '));
  T.forEach(t=>{const n=A[t].filter(low).length,c=$('ct'+t);c.hidden=!A[t].length;c.textContent=n?f0(n):'✓';c.className='ct'+(n?' bad':' ok');$('tab'+t).title=!A[t].length?'':n?plural(n,W[t])+' to fix':'Nothing to fix';});
  ['p','c','b','s'].forEach(t=>{$('tab'+t).setAttribute('aria-selected',t===TAB);$('tab'+t).classList.toggle('on',t===TAB)});
  const m=[];if(SEO.noMeta&&!BUSY)m.push('Your saved scan is from the old version, without metafields. Press "Scan all and report" one time.');

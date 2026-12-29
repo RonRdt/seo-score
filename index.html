@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>SEO Score</title><link rel="icon" type="image/svg+xml" href="icon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <meta name="shopify-api-key" content="9c714332236394a210015a21472420ba">
 <script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
-<link rel="stylesheet" href="app.css?v=7a">
+<link rel="stylesheet" href="app.css?v=7c">
 </head><body>
 <div class="app">
 <header class="hd"><h1><img src="icon.svg" alt="">SEO Score</h1><span id="last"></span><span class="sp"></span><button class="bt" id="scanall" type="button" title="Reads every product, collection and blog post again (about 3 minutes)">Scan all and report</button><button class="bt pri" id="scanchg" type="button" title="Reads only the products that changed after the last scan, then all collections and blog posts">Scan changed only</button></header>
@@ -13,9 +13,9 @@
 <main id="view"></main>
 </div>
 <div id="selbar" role="region" aria-label="Selected lines" hidden></div><div id="toast" role="status"></div>
-<script src="mfdata.js?v=7a"></script>
-<script src="metafields.js?v=7a"></script>
-<script src="core.js?v=7a"></script>
+<script src="mfdata.js?v=7c"></script>
+<script src="metafields.js?v=7c"></script>
+<script src="core.js?v=7c"></script>
 <script>
 /* Products: the scoring rules. The skill wedoart-seo-native cuts this block out of index.html to score a draft in node: keep the lines that define STOP and cm as they are. */
 (function(){
@@ -229,6 +229,6 @@ SEO.scan.b=async(say,total)=>{const all=[];let c=null,more=true;const live=windo
  SEO.set('b',all.map(a=>item(a,live)))};
 })();
 </script>
-<script src="fixes.js?v=7a"></script>
-<script src="ui.js?v=7a"></script>
+<script src="fixes.js?v=7c"></script>
+<script src="ui.js?v=7c"></script>
 </body></html>
