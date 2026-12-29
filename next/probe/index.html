@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="shopify-api-key" content="9c714332236394a210015a21472420ba"><script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script></head><body style="font:13px monospace"><pre id="o" style="white-space:pre-wrap">Access check. It changes nothing.
+</pre><script>
+const o=document.getElementById('o'),P='gid://shopify/Product/6886691242160';
+async function g(q,v){const r=await fetch('shopify:admin/api/2025-10/graphql.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v})});return{s:r.status,t:await r.text()}}
+(async()=>{const T=[['scopes','{currentAppInstallation{accessScopes{handle}}}'],
+['read fields','query($i:ID!){product(id:$i){totalInventory category{id fullName} metafields(first:40,namespace:"shopify"){nodes{key value}} pw:metafield(namespace:"shopify--discovery--product_recommendation",key:"complementary_products"){value} ix:metafield(namespace:"custom",key:"isIndex"){value}}}',{i:P}],
+['write test with a wrong digest (must be refused, nothing is saved)','mutation($m:[MetafieldsSetInput!]!){metafieldsSet(metafields:$m){metafields{key}userErrors{code message field}}}',{m:[{ownerId:P,namespace:'shopify',key:'flavor',type:'list.metaobject_reference',value:'["gid://shopify/Metaobject/71629734130"]',compareDigest:'0000000000000000000000000000000000000000000000000000000000000000'}]}],
+['pairs write test with a wrong digest','mutation($m:[MetafieldsSetInput!]!){metafieldsSet(metafields:$m){metafields{key}userErrors{code message field}}}',{m:[{ownerId:P,namespace:'shopify--discovery--product_recommendation',key:'complementary_products',type:'list.product_reference',value:'["gid://shopify/Product/9198583873778"]',compareDigest:'0000000000000000000000000000000000000000000000000000000000000000'}]}],
+['scan page of 25 with cost','{products(first:25,query:"status:active"){nodes{id totalInventory descriptionHtml category{id} media(first:20){nodes{alt mediaContentType ... on MediaImage{image{url}}}} metafields(first:40,namespace:"shopify"){nodes{key value}} a:metafield(namespace:"faqs",key:"settings"){value} b:metafield(namespace:"faqs",key:"settings_en"){value}}}}']];
+for(const [n,q,v] of T){const t0=performance.now();let r;try{r=await g(q,v)}catch(e){r={s:'error',t:String(e)}}const c=(r.t.match(/"cost":.*$/)||[''])[0];o.textContent+='\n## '+n+' ['+r.s+', '+Math.round(performance.now()-t0)+' ms, '+r.t.length+' characters]\n'+r.t.slice(0,900)+'\n'+c+'\n'}
+o.textContent+='\nEND'})();
+</script></body></html>
