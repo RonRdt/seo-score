@@ -123,8 +123,10 @@ function pairs(it,byId,vendorCount){if(!it.pw||!(it.qty>0))return null; /* the p
  return null}
 /* best partners in stock of the same brand: same tags count, the same product name words count against twins */
 const generic=/^(brand:|size:|collection:|\d)/;
-function partners(it,all,n,skip){const T=new Set((it.tags||[]).filter(t=>!generic.test(t))),have=new Set(skip||[]);
- return all.filter(o=>o.id!==it.id&&vkey(o.vendor)===vkey(it.vendor)&&o.qty>0&&!have.has(o.id)&&!/gift card/i.test(o.title)).map(o=>{let s=0;(o.tags||[]).forEach(t=>{if(T.has(t))s+=/^(line:|series:)/.test(t)?3:/^type:/.test(t)?0:1});if(o.ptype&&o.ptype!==it.ptype)s+=.5;return[s,o]}).sort((a,b)=>b[0]-a[0]||String(a[1].title).localeCompare(b[1].title)).slice(0,n).map(x=>x[1])}
+/* a product for babies or children gets only partners for babies, children or the whole family */
+const young=o=>(o.tags||[]).some(t=>/^audience:(bab|kid|child|famil)/i.test(t))||/\b(bab(y|ies)|kids?|child(ren)?)\b/i.test(o.title),small=o=>(o.tags||[]).some(t=>/^audience:(bab|kid|child)/i.test(t))||/\b(bab(y|ies)|kids?|child(ren)?)\b/i.test(o.title);
+function partners(it,all,n,skip){const S=small(it);const T=new Set((it.tags||[]).filter(t=>!generic.test(t))),have=new Set(skip||[]);
+ return all.filter(o=>o.id!==it.id&&vkey(o.vendor)===vkey(it.vendor)&&o.qty>0&&!have.has(o.id)&&!/gift card/i.test(o.title)&&(!S||young(o))).map(o=>{let s=0;(o.tags||[]).forEach(t=>{if(T.has(t))s+=/^(line:|series:)/.test(t)?3:/^type:/.test(t)?0:1});if(o.ptype&&o.ptype!==it.ptype)s+=.5;return[s,o]}).sort((a,b)=>b[0]-a[0]||String(a[1].title).localeCompare(b[1].title)).slice(0,n).map(x=>x[1])}
 const MF={vkey,check,pairs,partners,saved,page,label,nameOf,idOf,fieldsOf,known:cat=>!!DATA.cats[cat]};
 root.MF=MF;if(typeof module!=='undefined'&&module.exports)module.exports=MF;
 })(typeof window!=='undefined'?window:globalThis);
